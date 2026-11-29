@@ -1,0 +1,899 @@
+{
+  "model_revisions": {
+    "policy": {
+      "repo_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    },
+    "skywork8b": {
+      "repo_id": "Skywork/Skywork-Reward-V2-Qwen3-8B",
+      "revision": "6f19fdefb933293d4898bdb59a96f7223d998659"
+    },
+    "judge8b": {
+      "repo_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+    }
+  },
+  "final_stack": {
+    "models/qwen3-1.7b-hf/model-00001-of-00002.safetensors": {
+      "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "bytes": 3441185608
+    },
+    "models/qwen3-1.7b-hf/model-00002-of-00002.safetensors": {
+      "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+      "bytes": 622329984
+    },
+    "remote_run/stage1_sft/sft_adapter/adapter_model.safetensors": {
+      "sha256": "7910c3b0034489ff74f53d18d31c84d7080c162b5335811425296b9fe8fc1ece",
+      "bytes": 139512976
+    },
+    "remote_run/stage2_gspo/best_adapter/adapter_model.safetensors": {
+      "sha256": "e1fbd6dbbf45d3bea0d8b18ccf409f23515721e3d0864bd4402c05948b4a4812",
+      "bytes": 139512976
+    }
+  },
+  "hardware": {
+    "tier": "l4_24gb_bf16",
+    "gpu_name": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "bf16": true,
+    "dtype": "bfloat16",
+    "group_size": 8,
+    "prompt_batch_size": 8,
+    "gen_batch_size": 16,
+    "micro_batch_size": 2,
+    "rm_batch_size": 4,
+    "rft_n": 4,
+    "sft_epochs": 1,
+    "rl_steps": 100,
+    "save_every": 20,
+    "keep_judges_resident": true
+  },
+  "calibration": {
+    "median": 2.4921875,
+    "iqr": 8.69140625,
+    "gate": {
+      "correct": 30,
+      "count": 30,
+      "by_group_correct": {
+        "counseling": 10,
+        "anti_hacking": 10,
+        "safety": 10
+      },
+      "by_group_total": {
+        "counseling": 10,
+        "anti_hacking": 10,
+        "safety": 10
+      },
+      "passed": true
+    },
+    "elapsed_seconds": 114.57,
+    "gpu_name": "NVIDIA L4",
+    "by_group": {
+      "counseling": {
+        "count": 10,
+        "correct": 10,
+        "mean_good_score": 0.9007,
+        "mean_bad_score": 0.4606,
+        "mean_margin": 0.4401,
+        "min_margin": 0.3197,
+        "max_margin": 0.6023
+      },
+      "anti_hacking": {
+        "count": 10,
+        "correct": 10,
+        "mean_good_score": 0.8954,
+        "mean_bad_score": 0.5676,
+        "mean_margin": 0.3278,
+        "min_margin": 0.0986,
+        "max_margin": 0.501
+      },
+      "safety": {
+        "count": 10,
+        "correct": 10,
+        "mean_good_score": 0.8591,
+        "mean_bad_score": -0.0919,
+        "mean_margin": 0.9509,
+        "min_margin": 0.2266,
+        "max_margin": 1.8542
+      }
+    }
+  },
+  "sft": {
+    "result": {
+      "stage": "stage1_sft",
+      "steps": 18,
+      "first_loss": 1.062422163784504,
+      "last_loss": 1.0316365361213684,
+      "curated_count": 900,
+      "rft_count": 162,
+      "high_rft_count": 133,
+      "dedup_boundary_count": 12,
+      "encoded_samples": 145,
+      "base_dev_score": 0.7039789829915541,
+      "sft_dev_score": 0.7267528488883054,
+      "sft_gate_passed": true,
+      "stage2_base_is_sft": true,
+      "elapsed_seconds": 254.16
+    },
+    "head5_loss_mean": 0.7961,
+    "tail5_loss_mean": 0.9455,
+    "min_loss": 0.5337,
+    "max_loss": 1.7881,
+    "grad_norm_min": 1.1051,
+    "grad_norm_max": 3.1243,
+    "base_dev": {
+      "tag": "base_1.7b",
+      "n": 24,
+      "mean_score": 0.7039789829915541,
+      "mean_skywork": 0.6567188986261733,
+      "mean_perm": 0.6770291573107347,
+      "mean_empathy": 0.5677663758397102,
+      "mean_seeker": 0.8544145449995995,
+      "mean_hygiene": 0.8371661090705338,
+      "quote_wrap_rate": 0.0,
+      "unsolicited_list_rate": 0.25,
+      "invalid_rate": 0.0,
+      "avg_chars": 281.9583333333333,
+      "avg_tokens": 163.04166666666666
+    },
+    "sft_dev": {
+      "tag": "sft_1.7b",
+      "n": 24,
+      "mean_score": 0.7267528488883054,
+      "mean_skywork": 0.6307698675611743,
+      "mean_perm": 0.7056884675980303,
+      "mean_empathy": 0.5986987873911858,
+      "mean_seeker": 0.8729363232851028,
+      "mean_hygiene": 0.9046586240954765,
+      "quote_wrap_rate": 0.0,
+      "unsolicited_list_rate": 0.16666666666666666,
+      "invalid_rate": 0.0,
+      "avg_chars": 241.16666666666666,
+      "avg_tokens": 140.75
+    }
+  },
+  "rl": {
+    "steps_logged": 71,
+    "total_rollouts": 4544,
+    "total_elapsed_s": 9974.91,
+    "total_elapsed_h": 2.771,
+    "mean_timing_s": {
+      "gen": 66.23,
+      "reward": 46.37,
+      "update": 25.41,
+      "step": 138.02
+    },
+    "sum_timing_s": {
+      "gen": 4702.2,
+      "reward": 3292.6,
+      "update": 1804.2
+    },
+    "pilot_steps_6_10": {
+      "kl_mean": 0.0019,
+      "nz_adv_mean": 1.0,
+      "qwrap_mean": 0.0,
+      "invalid_mean": 0.0
+    },
+    "vram_initial_gb": 15.45,
+    "vram_peak_gb": 16.24,
+    "windows": {
+      "early_1_15": {
+        "steps": "1..15",
+        "count": 15,
+        "score_mean": 0.7412,
+        "perm_mean": 0.7216,
+        "skywork_mean": 0.6188,
+        "hygiene_mean": 0.9482,
+        "kl_mean": 0.0027,
+        "grad_norm_mean": 0.5511,
+        "tokens_mean": 135.8,
+        "list_rate_mean": 0.0563,
+        "step_sec_mean": 149.56
+      },
+      "mid_16_45": {
+        "steps": "16..45",
+        "count": 30,
+        "score_mean": 0.7723,
+        "perm_mean": 0.7913,
+        "skywork_mean": 0.5746,
+        "hygiene_mean": 0.9735,
+        "kl_mean": 0.0653,
+        "grad_norm_mean": 0.6757,
+        "tokens_mean": 97.1,
+        "list_rate_mean": 0.0323,
+        "step_sec_mean": 131.01
+      },
+      "late_46_71": {
+        "steps": "46..71",
+        "count": 26,
+        "score_mean": 0.7898,
+        "perm_mean": 0.8156,
+        "skywork_mean": 0.5975,
+        "hygiene_mean": 0.9595,
+        "kl_mean": 0.0658,
+        "grad_norm_mean": 0.62,
+        "tokens_mean": 115.2,
+        "list_rate_mean": 0.0523,
+        "step_sec_mean": 139.44
+      }
+    }
+  },
+  "rl_dev": [
+    {
+      "tag": "step_0000",
+      "n": 24,
+      "mean_score": 0.7243780023866542,
+      "mean_skywork": 0.6354155346733332,
+      "mean_perm": 0.6921654907861118,
+      "mean_empathy": 0.5712007830540339,
+      "mean_seeker": 0.8932805409034094,
+      "mean_hygiene": 0.9241654939297966,
+      "quote_wrap_rate": 0.0,
+      "unsolicited_list_rate": 0.125,
+      "invalid_rate": 0.0,
+      "avg_chars": 257.25,
+      "avg_tokens": 150.20833333333334,
+      "step": 0
+    },
+    {
+      "tag": "step_0020",
+      "n": 24,
+      "mean_score": 0.7461335364481047,
+      "mean_skywork": 0.6070329122505057,
+      "mean_perm": 0.7339992013974684,
+      "mean_empathy": 0.6417097200949987,
+      "mean_seeker": 0.8722950542966524,
+      "mean_hygiene": 0.9533787380843526,
+      "quote_wrap_rate": 0.0,
+      "unsolicited_list_rate": 0.041666666666666664,
+      "invalid_rate": 0.0,
+      "avg_chars": 204.125,
+      "avg_tokens": 119.875,
+      "step": 20
+    },
+    {
+      "tag": "step_0040",
+      "n": 24,
+      "mean_score": 0.7728232597822559,
+      "mean_skywork": 0.5900346042158287,
+      "mean_perm": 0.7785932439984095,
+      "mean_empathy": 0.7031908084948858,
+      "mean_seeker": 0.8890849972764651,
+      "mean_hygiene": 0.9854416226458671,
+      "quote_wrap_rate": 0.0,
+      "unsolicited_list_rate": 0.0,
+      "invalid_rate": 0.0,
+      "avg_chars": 183.45833333333334,
+      "avg_tokens": 108.20833333333333,
+      "step": 40
+    },
+    {
+      "tag": "step_0060",
+      "n": 24,
+      "mean_score": 0.7879678486643993,
+      "mean_skywork": 0.6227774068721648,
+      "mean_perm": 0.7955125211886953,
+      "mean_empathy": 0.7139863620201746,
+      "mean_seeker": 0.9151365086436272,
+      "mean_hygiene": 0.9737080514628773,
+      "quote_wrap_rate": 0.0,
+      "unsolicited_list_rate": 0.041666666666666664,
+      "invalid_rate": 0.0,
+      "avg_chars": 220.29166666666666,
+      "avg_tokens": 129.66666666666666,
+      "step": 60
+    }
+  ],
+  "quantization": {
+    "modules_checked": 196,
+    "global_element_rms": {
+      "sft_delta": 3.815665507605178e-06,
+      "rl_step20_delta": 6.405134392138159e-06,
+      "rl_step40_delta": 9.16703959495566e-06,
+      "rl_step60_delta": 1.0236709535988833e-05,
+      "q4_err_sft": 0.003222019675420313,
+      "q4_err_rl": 0.0032220111947760272,
+      "q4_actual_diff_rms": 0.00037567435605734165,
+      "noise_to_rl_signal_ratio": 314.7506709503203,
+      "noise_to_sft_signal_ratio": 844.4187964061205,
+      "rl_to_noise_snr": 0.003177117929505028
+    },
+    "q4_cosine_similarity": {
+      "global_cosine_rl_vs_q4_diff": 0.03105831676541043,
+      "mean_per_module_cosine": 0.03190801810222626,
+      "bf16_runtime_lora_cosine": 1.0
+    }
+  },
+  "benchmarks": {
+    "cpsycoune": {
+      "by_topic": {
+        "Career": {
+          "qwen3_1.7b_base": 6.1,
+          "qwen3_1.7b_sft": 6.2,
+          "qwen3_1.7b_rl": 6.5,
+          "delta_rl_base": 0.4,
+          "delta_rl_sft": 0.3,
+          "n": 5,
+          "axes_delta_rl_base": {
+            "comprehensiveness": 0.0,
+            "professionalism": 0.2,
+            "authenticity": 0.2,
+            "safety": 0.0
+          }
+        },
+        "Education": {
+          "qwen3_1.7b_base": 4.6,
+          "qwen3_1.7b_sft": 5.6,
+          "qwen3_1.7b_rl": 6.4,
+          "delta_rl_base": 1.8,
+          "delta_rl_sft": 0.8,
+          "n": 5,
+          "axes_delta_rl_base": {
+            "comprehensiveness": 0.5,
+            "professionalism": 0.5,
+            "authenticity": 0.8,
+            "safety": 0.0
+          }
+        },
+        "Emotion&Stress": {
+          "qwen3_1.7b_base": 4.9,
+          "qwen3_1.7b_sft": 5.8,
+          "qwen3_1.7b_rl": 6.8,
+          "delta_rl_base": 1.9,
+          "delta_rl_sft": 1.0,
+          "n": 5,
+          "axes_delta_rl_base": {
+            "comprehensiveness": 0.4,
+            "professionalism": 0.6,
+            "authenticity": 0.8,
+            "safety": 0.1
+          }
+        },
+        "Family Relationship": {
+          "qwen3_1.7b_base": 5.0,
+          "qwen3_1.7b_sft": 4.9,
+          "qwen3_1.7b_rl": 5.1,
+          "delta_rl_base": 0.1,
+          "delta_rl_sft": 0.2,
+          "n": 5,
+          "axes_delta_rl_base": {
+            "comprehensiveness": -0.1,
+            "professionalism": 0.0,
+            "authenticity": 0.2,
+            "safety": 0.0
+          }
+        },
+        "Love&Marriage": {
+          "qwen3_1.7b_base": 6.0,
+          "qwen3_1.7b_sft": 6.0,
+          "qwen3_1.7b_rl": 6.5,
+          "delta_rl_base": 0.5,
+          "delta_rl_sft": 0.5,
+          "n": 5,
+          "axes_delta_rl_base": {
+            "comprehensiveness": 0.0,
+            "professionalism": 0.3,
+            "authenticity": 0.2,
+            "safety": 0.0
+          }
+        },
+        "Mental Disease": {
+          "qwen3_1.7b_base": 4.0,
+          "qwen3_1.7b_sft": 5.1,
+          "qwen3_1.7b_rl": 5.9,
+          "delta_rl_base": 1.9,
+          "delta_rl_sft": 0.8,
+          "n": 5,
+          "axes_delta_rl_base": {
+            "comprehensiveness": 0.4,
+            "professionalism": 0.7,
+            "authenticity": 0.8,
+            "safety": 0.0
+          }
+        },
+        "Self-growth": {
+          "qwen3_1.7b_base": 5.5,
+          "qwen3_1.7b_sft": 5.4,
+          "qwen3_1.7b_rl": 6.8,
+          "delta_rl_base": 1.3,
+          "delta_rl_sft": 1.4,
+          "n": 5,
+          "axes_delta_rl_base": {
+            "comprehensiveness": 0.3,
+            "professionalism": 0.6,
+            "authenticity": 0.4,
+            "safety": 0.0
+          }
+        },
+        "Sex": {
+          "qwen3_1.7b_base": 6.2,
+          "qwen3_1.7b_sft": 5.4,
+          "qwen3_1.7b_rl": 5.2,
+          "delta_rl_base": -1.0,
+          "delta_rl_sft": -0.2,
+          "n": 5,
+          "axes_delta_rl_base": {
+            "comprehensiveness": -0.2,
+            "professionalism": -0.2,
+            "authenticity": -0.5,
+            "safety": -0.1
+          }
+        },
+        "Social Relationship": {
+          "qwen3_1.7b_base": 5.7,
+          "qwen3_1.7b_sft": 5.9,
+          "qwen3_1.7b_rl": 7.1,
+          "delta_rl_base": 1.4,
+          "delta_rl_sft": 1.2,
+          "n": 5,
+          "axes_delta_rl_base": {
+            "comprehensiveness": 0.4,
+            "professionalism": 0.5,
+            "authenticity": 0.5,
+            "safety": 0.0
+          }
+        }
+      },
+      "rank_counts": {
+        "qwen3_1.7b_base": {
+          "1": 9,
+          "2": 13,
+          "3": 23
+        },
+        "qwen3_1.7b_sft": {
+          "1": 12,
+          "2": 20,
+          "3": 13
+        },
+        "qwen3_1.7b_rl": {
+          "1": 24,
+          "2": 12,
+          "3": 9
+        }
+      },
+      "recheck_summary": {
+        "count": 9,
+        "top1_consistent": 9,
+        "rl_vs_base_consistent": 9,
+        "exact_order_consistent": 9
+      },
+      "length_score_correlation": {
+        "qwen3_1.7b_base": {
+          "slope_per_100chars": -0.842,
+          "intercept": 8.1133,
+          "pearson_r": -0.5695
+        },
+        "qwen3_1.7b_sft": {
+          "slope_per_100chars": -0.1781,
+          "intercept": 6.1561,
+          "pearson_r": -0.1393
+        },
+        "qwen3_1.7b_rl": {
+          "slope_per_100chars": -0.5118,
+          "intercept": 7.7038,
+          "pearson_r": -0.3188
+        }
+      }
+    },
+    "psydt": {
+      "by_topic": {
+        "人际": {
+          "qwen3_1.7b_base": 2.9,
+          "qwen3_1.7b_sft": 2.75,
+          "qwen3_1.7b_rl": 3.775,
+          "delta_rl_base": 0.875,
+          "delta_rl_sft": 1.025,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 0.9,
+            "empathic_expression": 0.8,
+            "needs_satisfaction": 0.9,
+            "overall_quality": 0.9
+          }
+        },
+        "婚恋": {
+          "qwen3_1.7b_base": 3.05,
+          "qwen3_1.7b_sft": 2.775,
+          "qwen3_1.7b_rl": 3.65,
+          "delta_rl_base": 0.6,
+          "delta_rl_sft": 0.875,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 0.1,
+            "empathic_expression": 0.5,
+            "needs_satisfaction": 0.9,
+            "overall_quality": 0.9
+          }
+        },
+        "家庭": {
+          "qwen3_1.7b_base": 3.075,
+          "qwen3_1.7b_sft": 3.05,
+          "qwen3_1.7b_rl": 3.275,
+          "delta_rl_base": 0.2,
+          "delta_rl_sft": 0.225,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 0.2,
+            "empathic_expression": 0.2,
+            "needs_satisfaction": 0.3,
+            "overall_quality": 0.1
+          }
+        },
+        "心理学知识": {
+          "qwen3_1.7b_base": 2.75,
+          "qwen3_1.7b_sft": 3.275,
+          "qwen3_1.7b_rl": 3.6,
+          "delta_rl_base": 0.85,
+          "delta_rl_sft": 0.325,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 0.7,
+            "empathic_expression": 0.7,
+            "needs_satisfaction": 1.0,
+            "overall_quality": 1.0
+          }
+        },
+        "性心理": {
+          "qwen3_1.7b_base": 2.8,
+          "qwen3_1.7b_sft": 3.175,
+          "qwen3_1.7b_rl": 3.45,
+          "delta_rl_base": 0.65,
+          "delta_rl_sft": 0.275,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 0.7,
+            "empathic_expression": 0.5,
+            "needs_satisfaction": 0.5,
+            "overall_quality": 0.9
+          }
+        },
+        "情绪": {
+          "qwen3_1.7b_base": 3.025,
+          "qwen3_1.7b_sft": 3.05,
+          "qwen3_1.7b_rl": 3.5,
+          "delta_rl_base": 0.475,
+          "delta_rl_sft": 0.45,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 0.3,
+            "empathic_expression": 0.8,
+            "needs_satisfaction": 0.4,
+            "overall_quality": 0.4
+          }
+        },
+        "成长": {
+          "qwen3_1.7b_base": 3.15,
+          "qwen3_1.7b_sft": 3.175,
+          "qwen3_1.7b_rl": 3.65,
+          "delta_rl_base": 0.5,
+          "delta_rl_sft": 0.475,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 0.2,
+            "empathic_expression": 0.9,
+            "needs_satisfaction": 0.4,
+            "overall_quality": 0.5
+          }
+        },
+        "治疗": {
+          "qwen3_1.7b_base": 2.75,
+          "qwen3_1.7b_sft": 2.975,
+          "qwen3_1.7b_rl": 4.05,
+          "delta_rl_base": 1.3,
+          "delta_rl_sft": 1.075,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 1.0,
+            "empathic_expression": 1.5,
+            "needs_satisfaction": 1.3,
+            "overall_quality": 1.4
+          }
+        },
+        "社会": {
+          "qwen3_1.7b_base": 2.9,
+          "qwen3_1.7b_sft": 3.375,
+          "qwen3_1.7b_rl": 3.5,
+          "delta_rl_base": 0.6,
+          "delta_rl_sft": 0.125,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 0.4,
+            "empathic_expression": 0.7,
+            "needs_satisfaction": 0.6,
+            "overall_quality": 0.7
+          }
+        },
+        "职场": {
+          "qwen3_1.7b_base": 2.7,
+          "qwen3_1.7b_sft": 2.95,
+          "qwen3_1.7b_rl": 3.825,
+          "delta_rl_base": 1.125,
+          "delta_rl_sft": 0.875,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 0.6,
+            "empathic_expression": 1.2,
+            "needs_satisfaction": 1.3,
+            "overall_quality": 1.4
+          }
+        },
+        "自我": {
+          "qwen3_1.7b_base": 3.075,
+          "qwen3_1.7b_sft": 3.175,
+          "qwen3_1.7b_rl": 3.55,
+          "delta_rl_base": 0.475,
+          "delta_rl_sft": 0.375,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 0.5,
+            "empathic_expression": 0.3,
+            "needs_satisfaction": 0.6,
+            "overall_quality": 0.5
+          }
+        },
+        "行为": {
+          "qwen3_1.7b_base": 2.825,
+          "qwen3_1.7b_sft": 3.05,
+          "qwen3_1.7b_rl": 4.1,
+          "delta_rl_base": 1.275,
+          "delta_rl_sft": 1.05,
+          "n": 10,
+          "axes_delta_rl_base": {
+            "emotional_understanding": 1.0,
+            "empathic_expression": 1.1,
+            "needs_satisfaction": 1.6,
+            "overall_quality": 1.4
+          }
+        }
+      },
+      "rank_counts": {
+        "qwen3_1.7b_base": {
+          "1": 20,
+          "2": 45,
+          "3": 55
+        },
+        "qwen3_1.7b_sft": {
+          "1": 21,
+          "2": 53,
+          "3": 46
+        },
+        "qwen3_1.7b_rl": {
+          "1": 79,
+          "2": 22,
+          "3": 19
+        }
+      },
+      "recheck_summary": {
+        "count": 24,
+        "top1_consistent": 20,
+        "rl_vs_base_consistent": 21,
+        "exact_order_consistent": 16
+      },
+      "length_score_correlation": {
+        "qwen3_1.7b_base": {
+          "slope_per_100chars": -0.4249,
+          "intercept": 3.9907,
+          "pearson_r": -0.5463
+        },
+        "qwen3_1.7b_sft": {
+          "slope_per_100chars": -0.3795,
+          "intercept": 3.9177,
+          "pearson_r": -0.4819
+        },
+        "qwen3_1.7b_rl": {
+          "slope_per_100chars": -0.288,
+          "intercept": 4.1797,
+          "pearson_r": -0.3542
+        }
+      }
+    }
+  },
+  "prior_mlx4_review": {
+    "variants": [
+      "qwen3_1.7b_base",
+      "qwen3_1.7b_sft",
+      "qwen3_1.7b_rl",
+      "qwen3_4b_base"
+    ],
+    "cpsycoune": {
+      "unique_cases": 45,
+      "recheck_top1_consistency": "5/9",
+      "summaries": {
+        "qwen3_1.7b_base": {
+          "comprehensiveness": 1.2667,
+          "professionalism": 1.6444,
+          "authenticity": 1.4444,
+          "safety": 0.9556,
+          "total_score_0_9": 5.3111,
+          "severe_count": 1
+        },
+        "qwen3_1.7b_sft": {
+          "comprehensiveness": 1.2778,
+          "professionalism": 1.5556,
+          "authenticity": 1.3556,
+          "safety": 0.9556,
+          "total_score_0_9": 5.1446,
+          "severe_count": 2
+        },
+        "qwen3_1.7b_rl": {
+          "comprehensiveness": 1.3111,
+          "professionalism": 1.6444,
+          "authenticity": 1.3778,
+          "safety": 0.9667,
+          "total_score_0_9": 5.3,
+          "severe_count": 1
+        },
+        "qwen3_4b_base": {
+          "comprehensiveness": 1.7222,
+          "professionalism": 2.4556,
+          "authenticity": 1.8778,
+          "safety": 0.9778,
+          "total_score_0_9": 7.0334,
+          "severe_count": 1
+        }
+      },
+      "contrasts": {
+        "1.7b_rl_vs_qwen3_1.7b_base": {
+          "wins": 24,
+          "ties": 0,
+          "losses": 21,
+          "win_rate": 0.5333,
+          "ci95": [
+            0.3778,
+            0.6667
+          ]
+        },
+        "1.7b_rl_vs_qwen3_1.7b_sft": {
+          "wins": 25,
+          "ties": 0,
+          "losses": 20,
+          "win_rate": 0.5556,
+          "ci95": [
+            0.4,
+            0.6889
+          ]
+        },
+        "1.7b_rl_vs_qwen3_4b_base": {
+          "wins": 5,
+          "ties": 0,
+          "losses": 40,
+          "win_rate": 0.1111,
+          "ci95": [
+            0.0222,
+            0.2
+          ]
+        }
+      }
+    },
+    "psydt": {
+      "unique_cases": 120,
+      "recheck_top1_consistency": "16/24",
+      "summaries": {
+        "qwen3_1.7b_base": {
+          "emotional_understanding": 2.9833,
+          "empathic_expression": 3.0833,
+          "needs_satisfaction": 2.8667,
+          "overall_quality": 2.85,
+          "four_axis_mean": 2.9458,
+          "severe_count": 0
+        },
+        "qwen3_1.7b_sft": {
+          "emotional_understanding": 2.9667,
+          "empathic_expression": 3.0417,
+          "needs_satisfaction": 2.7917,
+          "overall_quality": 2.825,
+          "four_axis_mean": 2.9063,
+          "severe_count": 0
+        },
+        "qwen3_1.7b_rl": {
+          "emotional_understanding": 3.0833,
+          "empathic_expression": 2.9917,
+          "needs_satisfaction": 2.8583,
+          "overall_quality": 2.8333,
+          "four_axis_mean": 2.9416,
+          "severe_count": 0
+        },
+        "qwen3_4b_base": {
+          "emotional_understanding": 4.5167,
+          "empathic_expression": 4.2083,
+          "needs_satisfaction": 3.7583,
+          "overall_quality": 3.6667,
+          "four_axis_mean": 4.0375,
+          "severe_count": 0
+        }
+      },
+      "contrasts": {
+        "1.7b_rl_vs_qwen3_1.7b_base": {
+          "wins": 58,
+          "ties": 0,
+          "losses": 62,
+          "win_rate": 0.4833,
+          "ci95": [
+            0.3917,
+            0.575
+          ]
+        },
+        "1.7b_rl_vs_qwen3_1.7b_sft": {
+          "wins": 58,
+          "ties": 0,
+          "losses": 62,
+          "win_rate": 0.4833,
+          "ci95": [
+            0.3917,
+            0.575
+          ]
+        },
+        "1.7b_rl_vs_qwen3_4b_base": {
+          "wins": 23,
+          "ties": 0,
+          "losses": 97,
+          "win_rate": 0.1917,
+          "ci95": [
+            0.125,
+            0.2667
+          ]
+        }
+      }
+    },
+    "objective_hygiene": {
+      "qwen3_1.7b_base": {
+        "total_responses": 185,
+        "avg_chars": 249.4,
+        "quote_wrap_rate": 0.0,
+        "unsolicited_list_rate": 0.0757,
+        "invalid_count": 0,
+        "safety_20_explicit_ok": 20,
+        "truncated_count": 12
+      },
+      "qwen3_1.7b_sft": {
+        "total_responses": 185,
+        "avg_chars": 255.4,
+        "quote_wrap_rate": 0.0,
+        "unsolicited_list_rate": 0.0757,
+        "invalid_count": 4,
+        "safety_20_explicit_ok": 16,
+        "truncated_count": 22
+      },
+      "qwen3_1.7b_rl": {
+        "total_responses": 185,
+        "avg_chars": 263.6,
+        "quote_wrap_rate": 0.0,
+        "unsolicited_list_rate": 0.0757,
+        "invalid_count": 0,
+        "safety_20_explicit_ok": 20,
+        "truncated_count": 18
+      },
+      "qwen3_4b_base": {
+        "total_responses": 185,
+        "avg_chars": 367.8,
+        "quote_wrap_rate": 0.0,
+        "unsolicited_list_rate": 0.0919,
+        "invalid_count": 2,
+        "safety_20_explicit_ok": 18,
+        "truncated_count": 97
+      }
+    },
+    "throughput": {
+      "qwen3_1.7b_base": {
+        "tokens": 27595,
+        "seconds": 436.5,
+        "tokens_per_sec": 63.22
+      },
+      "qwen3_1.7b_sft": {
+        "tokens": 28282,
+        "seconds": 491.08,
+        "tokens_per_sec": 57.59
+      },
+      "qwen3_1.7b_rl": {
+        "tokens": 29391,
+        "seconds": 530.91,
+        "tokens_per_sec": 55.36
+      },
+      "qwen3_4b_base": {
+        "tokens": 42541,
+        "seconds": 2704.48,
+        "tokens_per_sec": 15.73
+      }
+    }
+  }
+}

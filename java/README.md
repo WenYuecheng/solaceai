@@ -16,7 +16,7 @@ java -jar target/solaceai-0.1.0.jar --management.health.redis.enabled=false
 
 首次在空库启动时，通过环境变量 `MINDBRIDGE_BOOTSTRAP_ADMIN_PASSWORD`（16–128 字符）初始化 `admin` 账号。服务默认监听 `127.0.0.1:8080`，运行数据持久化至 `java/data/parity/`，告警默认采用日志输出模式。启动后可通过 `curl -fsS http://127.0.0.1:8080/actuator/health` 检查服务健康状态；启用 Redis 时移除命令中的 Redis 健康检查覆盖项即可。
 
-- **模型接入**：本地模式默认连接部署于 `127.0.0.1:18181` 的 [双 LoRA 网关](../experiments/qwen3_bonus/)（提供 `solace-emotion` 与 `solace-response`）；接入云端大模型时配置 `MODEL_BACKEND=cloud` 及相应 API 参数即可。
+- **模型接入**：本地模式默认连接部署于 `127.0.0.1:18181` 的 [Qwen3-4B 双 LoRA 网关](../experiments/qwen3_bonus/)（提供 `solace-emotion` 与 `solace-response`）；接入云端大模型时配置 `MODEL_BACKEND=cloud` 及相应 API 参数即可。
 - **混合检索**：默认开箱使用 BM25，知识库支持在管理后台直接导入文档。如需启用 Milvus、BGE-M3 与 Cross-Encoder 精排，配置 `KNOWLEDGE_BACKEND=milvus_bge` 与 `BGE_RERANKER_ENABLED=true`，启动共享 [RAG Worker](../apps/rag_worker/) 后重建向量索引。解析原始 PDF/DOCX 时配置 `DOCLING_PYTHON` 与 `DOCLING_MODULE_PATH`（指向仓库 `packages/core`）。
 - **容器编排**：[`docker-compose.parity.yml`](docker-compose.parity.yml) 提供 Java 服务的独立容器定义（采用 Linux host 网络，配合外部模型、向量检索与 Redis 服务使用），环境变量参考 [`.env.example`](.env.example)。
 
@@ -33,6 +33,10 @@ java -jar target/solaceai-0.1.0.jar --management.health.redis.enabled=false \
 ```
 
 访问 `http://127.0.0.1:8080` 即可使用由 Java 后端同源托管的完整学生端与管理员工作台。
+
+## 模型训练与应用接入
+
+Qwen3-1.7B Dual-8B PERM-GSPO-GDPO 的 BF16 实验入口、结果和复现步骤见 [SolaceAI v3 实验报告](../experiments/solace_v3/REPORT_V3.md)。Java 本地模式沿用上述网关接口。
 
 ## 核心能力对齐
 

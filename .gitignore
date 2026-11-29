@@ -48,6 +48,10 @@ models/docling-layout-heron/
 **/build/
 apps/**/.env
 experiments/qwen3_bonus/artifacts/
+experiments/qwen3_bonus/.venv*/
+experiments/qwen3_bonus/configs/serving.local.json
+experiments/qwen3_bonus/configs/serving.perm*.json
+experiments/solace_v3/artifacts/
 
 # 本地业务数据、模型与中间产物（README 实拍保存在 docs/images/runtime）
 /data/

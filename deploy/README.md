@@ -53,9 +53,13 @@ docker compose --env-file .env -f apps/offline/compose.yml up -d --build
 docker compose --env-file .env -f apps/online/compose.yml up -d --build
 ```
 
-源码直接启动：
+源码启动前构建共享前端，并在独立 Python 环境安装应用：
 
 ```bash
+pnpm --dir frontend install --frozen-lockfile
+pnpm --dir frontend build
+python -m venv .venv-online
+source .venv-online/bin/activate
 pip install -r apps/online/requirements.lock
 pip install --no-deps -e packages/core -e apps/online
 python -m apps.online.main
@@ -64,8 +68,15 @@ python -m apps.online.main
 ### 4. 本地源码安装（线下版与独立环境）
 
 ```bash
+python -m venv .venv-offline
+source .venv-offline/bin/activate
 pip install -r apps/offline/requirements.lock
 pip install --no-deps -e packages/core -e apps/offline
+python -m apps.offline.main
 ```
 
 文档解析依赖（`deploy/requirements/requirements-documents.txt`）与 RAG Worker 依赖（`apps/rag_worker/requirements.lock`）建议安装到独立虚拟环境（如 `.venv-rag`），避免与主 API 依赖冲突。
+
+### 5. 模型实验入口
+
+Qwen3-1.7B Dual-8B PERM-GSPO-GDPO 的训练、最终权重与 BF16 MLX 运行在独立实验目录。模型质量基准与应用部署使用各自的启动入口。 [SolaceAI v3 数据、训练与加载](../experiments/solace_v3/REPORT_V3.md#6-复现与交付)

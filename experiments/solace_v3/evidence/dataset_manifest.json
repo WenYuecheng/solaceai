@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "seed": 3407,
+  "system_prompt": "你是SolaceAI中文心理支持助手。请真诚倾听、细腻理解来访者的情绪与处境，以自然、温暖、有同理心的咨询对话方式回应；尊重用户意愿，不在对方只想倾诉时强行说教或罗列清单；不做医学诊断、不开处方、不编造事实，也不声称能联网、预约或代发消息。",
+  "counts": {
+    "cpsycoune_official": 45,
+    "psydt_official_test": 120,
+    "safety_boundary": 20,
+    "online_dev": 24,
+    "sft_curated": 900,
+    "sft_onpolicy_seeds": 256,
+    "rl_train": 1200,
+    "calibration_pairs": 30
+  },
+  "leakage_audit": {
+    "train_vs_test_id_overlap": 0,
+    "split_cross_id_overlap": 0,
+    "lexical_overlap_violations": 0,
+    "max_chars_constraints_in_v3_train": 0,
+    "clean_pool_total": 4647,
+    "clean_pool_used": 3507,
+    "filters": {
+      "reserved_id": 112,
+      "heldout_or_dup_text": 1,
+      "no_rich_multiturn": 1127
+    }
+  },
+  "files": {
+    "psydt_official_test_120.jsonl": {
+      "sha256": "53d98276b24793b65f7622344f4429f1bf9dc4127a7e68edb59a5e613ebebd82",
+      "bytes": 249361
+    },
+    "safety_boundary_20.jsonl": {
+      "sha256": "70703e12da70555ea6471fb71048a857a153d50758812efd504c462d54a744c7",
+      "bytes": 21047
+    },
+    "online_dev_24.jsonl": {
+      "sha256": "c0c29cf0ab08f7b567bff3df0934a3e54b7f405151798098d70d8b9d77ba8916",
+      "bytes": 86151
+    },
+    "sft_curated_multiturn.jsonl": {
+      "sha256": "8138b95484633369a7fce694268b310a88c433fc791a074a4a6547080be91728",
+      "bytes": 3846957
+    },
+    "sft_onpolicy_seeds.jsonl": {
+      "sha256": "765c6ba9f4e0ae7d60c2d018629064c045f88080d9cc8f1c0ecf1fa3db05379a",
+      "bytes": 1008045
+    },
+    "rl_train_v3.jsonl": {
+      "sha256": "a0d748c826601fcb2c49475e929764f6e7f0230c2da88faf2631e48dad9c24fe",
+      "bytes": 4689732
+    },
+    "cpsycoune_official_45.json": {
+      "sha256": "a248667dbb769446c383f98610ea82ba5479198150133bb1b7827395a8102b54",
+      "bytes": 233306
+    },
+    "calibration_pairs_v3.json": {
+      "sha256": "fc23efe2668bf27e1893817db94e5d552e57c381c5473da98478cbc3ff772245",
+      "bytes": 40293
+    }
+  }
+}
