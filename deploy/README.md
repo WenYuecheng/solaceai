@@ -79,4 +79,4 @@ python -m apps.offline.main
 
 ### 5. 模型实验入口
 
-Qwen3-1.7B Dual-8B PERM-GSPO-GDPO 的训练、最终权重与 BF16 MLX 运行在独立实验目录。模型质量基准与应用部署使用各自的启动入口。 [SolaceAI v3 数据、训练与加载](../experiments/solace_v3/REPORT_V3.md#6-复现与交付)
+端侧方案采用一个 Qwen3-1.7B 底座，分别加载情绪分类或支持性回答的任务适配器。回答已完成独立 BF16 MLX 评测，分类权重将在训练完成后与回答权重一起验证应用接入。 [SolaceAI v3 数据、训练与加载](../experiments/solace_v3/REPORT_V3.md#6-复现与交付)

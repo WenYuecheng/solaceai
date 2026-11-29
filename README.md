@@ -4,7 +4,11 @@
 
 [系统架构](docs/guide.md) · [部署](deploy/README.md) · [系统评测](docs/evaluation.md) · [v3 模型报告](experiments/solace_v3/REPORT_V3.md)
 
-## Qwen3-1.7B Dual-8B PERM-GSPO-GDPO
+## Qwen3-1.7B 共享基座与双任务适配
+
+端侧方案使用一个 **Qwen3-1.7B** 底座，分别适配**情绪分类**与**支持性回答**。回答使用 SolaceAI v3 的后训练方案，分类适配器正在完成训练。
+
+### v3 支持性回答评测
 
 SolaceAI v3 将通用偏好与支持者、来访者双视角共情结合，在**单张 NVIDIA L4** 上训练 1.7B 对话策略。Best-of-4 RFT 与去重边界 SFT 提供初始策略，GSPO 与 GDPO 分量优势优化进一步提高回答质量，按开发集选出第 60 步。
 
@@ -22,7 +26,7 @@ SolaceAI v3 将通用偏好与支持者、来访者双视角共情结合，在**
 - **有界 Agent 执行**：LangGraph 编排模型决策、工具和安全审核，Harness 管理隐私投影、会话锁、幂等回执与上下文。Vue 前端通过 SSE 展示可引用证据和执行阶段。
 - **可追溯检索**：线下 Profile 使用 Milvus、BGE-M3 稠密／稀疏召回、RRF 与 Cross-Encoder 重排；在线 Profile 使用 Chroma、BM25 与词法重排。123 题历史检索基准在已判定候选池中达到 **Hit@4 100%**、**MRR@4 0.9959**。
 - **风险跟进**：规则信号、结构化风险评估和回答复核与业务工作流衔接。管理员可检索执行记录、跟进个案与导出台账。
-- **独立模型实验**：`experiments/solace_v3/` 提供后训练与 BF16 MLX 评估。应用配置、历史 4B 双适配器网关和 v3 实验入口见 [系统架构](docs/guide.md#模型路径)。
+- **独立模型实验**：`experiments/solace_v3/` 提供后训练与 BF16 MLX 评估。共享基座、任务路由和模型接入安排见 [系统架构](docs/guide.md#模型路径)。
 
 ## 实际运行
 

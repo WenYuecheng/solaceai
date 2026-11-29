@@ -44,10 +44,12 @@ flowchart LR
 
 ## 模型路径
 
+端侧方案采用 **一个 Qwen3-1.7B 共享基座、两个任务适配器**。情绪分类提供标签供风险评估使用，支持性回答负责生成对话。两条任务分别训练和验证。
+
 | 路径 | 工作方式 |
 | --- | --- |
 | Python 应用云端路径 | `CHAT_BACKEND=cloud` 是代码默认值；供应商、角色路由和额度按 Profile 配置。 |
-| 4B 本地应用网关 | 线下模式通过显式开关启用本地路径。网关契约提供 `solace-emotion` 与 `solace-response`，需要相应的 Qwen3-4B 基座和分类、回答适配器。 |
-| SolaceAI v3 本地实验 | Qwen3-1.7B 的 BF16 底座叠加 SFT 与 Step 60 RL LoRA，通过 MLX 对话采集与评测入口加载。 |
+| 情绪分类 · `solace-emotion` | 在 Qwen3-1.7B 上训练任务适配器。分类权重交付后单独进行分类回归与网关接入验证。 |
+| 支持性回答 · `solace-response` | 采用已完成评测的 Qwen3-1.7B v3 回答方案。当前评测在 BF16 底座上叠加 SFT 与 Step 60 RL 残差。 |
 
-本地应用适配、路由开关及模型别名见 [应用模型适配](../packages/core/app/services/chat_backends.py) 和 [历史网关](../experiments/qwen3_bonus/README.md)。最新训练配方、运行时残差和双基准证据见 [SolaceAI v3 实验报告](../experiments/solace_v3/REPORT_V3.md)。
+Python 与 Java 沿用本地网关的模型别名。现有网关实现对应已验证的历史权重，1.7B 双任务组合将在分类训练完成后做替换验证。 [应用模型适配](../packages/core/app/services/chat_backends.py) · [网关接口](../experiments/qwen3_bonus/README.md) · [v3 回答评测](../experiments/solace_v3/REPORT_V3.md)

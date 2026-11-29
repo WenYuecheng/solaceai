@@ -1,6 +1,10 @@
 # SolaceAI 系统评测
 
-系统评测覆盖证据检索、检索增强回答和执行回执。最新回答模型使用独立的双基准匿名评审。 [v3 模型实验、统计和图表](../experiments/solace_v3/REPORT_V3.md)
+系统评测覆盖证据检索、检索增强回答和执行回执。共享 Qwen3-1.7B 底座下，情绪分类与支持性回答分别评估。本文链接的 v3 双基准匿名评审对应支持性回答；分类回归在新适配器训练完成后更新。 [v3 模型实验、统计和图表](../experiments/solace_v3/REPORT_V3.md)
+
+## 情绪分类
+
+历史 Qwen3-4B 分类实验在 400 条合成测试样本上的准确率为 **98.75% → 99.75%**（Base → 分类 LoRA），Macro-F1 为 **0.987497 → 0.997500**。共享 Qwen3-1.7B 的分类分支将沿用独立的回归评测流程。 [历史分类报告](https://github.com/WenYuecheng/solaceai/blob/15140ade277525c3aa98878efc21635e322fb086/experiments/qwen3_bonus/docs/REPORT.md)
 
 ## 检索评测
 

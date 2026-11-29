@@ -2,6 +2,8 @@
 
 2026-11-29 · 中文心理支持对话后训练与技术演进
 
+本报告记录共享 Qwen3-1.7B 方案中的**支持性回答**分支。情绪分类使用同一底座的独立任务适配器，分类指标将在该适配器完成后单独记录。 [双任务模型路径](../../docs/guide.md#模型路径)
+
 SolaceAI v3 用两套冻结的 8B 评分器训练一套 1.7B 对话策略，把通用偏好、咨询者与来访者双视角共情、生成规范分开建模。单张 NVIDIA L4 支撑 71 个有日志的 RL 更新、4,544 次采样，按 24 题开发集选出 **第 60 步**。最终模型在两套留出基准的匿名评审中分别赢下同底座 Base **32/45（71.11%）** 和 **91/120（75.83%）**，同时在 185 题上的生成均长由 264.4 字降至 202.8 字。结果展示了一条在消费端部署尺度上提高中文心理支持回应质量的后训练路径。
 
 ![双基准质量均分与逐题配对胜率](../../docs/images/v3/benchmark.png)
@@ -138,7 +140,7 @@ CPsyCounE 主要贡献来自专业性（1.5889 → 1.9444）与真实感（1.444
 | 10 月 26–28 日 | GitHub 首次导入，修订评测参数与图表，更新 Apple Silicon 推理依赖至 vLLM-Metal 0.32.0。 [Git 历史](https://github.com/WenYuecheng/solaceai/commits/15140ade277525c3aa98878efc21635e322fb086/) |
 | 11 月 16–18 日 | 补充真实前端截图；发布独立 Java 后端，与 Python 共用 Vue 前端。 [Python 发布](https://github.com/WenYuecheng/solaceai/commit/3676d5b665d2a7127ba4ac131e5e22bb3203781f) · [Java 发布](https://github.com/WenYuecheng/solaceai/commit/7cedfd64076af5981978f8abcd11592a7cb474a2) |
 | 11 月 25 日 | 同步双 Profile 环境示例、发布脚本与对外说明。 [配置与打包](https://github.com/WenYuecheng/solaceai/commit/b8889d2) · [文档](https://github.com/WenYuecheng/solaceai/commit/15140ad) |
-| 11 月 26–29 日 | 本地保存 Colab v2 训练与 Metal smoke，随后完成 v3 训练、端侧评估和文档整理。Python 应用与 Java 仍依据各自配置选择模型服务，v3 当前以独立 BF16 MLX 实验入口运行。 [系统架构](../../docs/guide.md) |
+| 11 月 26–29 日 | 本地保存 Colab v2 训练与 Metal smoke，随后完成 v3 训练、端侧评估和文档整理。v3 回答通过独立 BF16 MLX 入口验证。应用侧规划在 Qwen3-1.7B 共享底座上分别接入分类与回答，分类权重交付后验证双任务网关。 [系统架构](../../docs/guide.md) |
 
 ## 参考工作
 

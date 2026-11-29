@@ -1,8 +1,12 @@
-# Qwen3-4B 历史实验与 Metal 网关
+# 端侧双任务网关与历史实验
+
+最新端侧方案以 **Qwen3-1.7B** 为共享底座，按 `solace-emotion` 与 `solace-response` 分别路由情绪分类和支持性回答。回答已完成独立评测，分类适配器训练完成后再验证整套网关。 [模型路径](../../docs/guide.md#模型路径)
+
+## 历史实验
 
 SolaceAI 从共享 4B 底座上的分类与回答双适配器起步。10 月完成 NF4 QLoRA 分类、GRPO32、PERM-GRPO64 和 Apple Silicon 网关的接入校验。11 月的 Colab v2 在 A100 上完成 64 步教师蒸馏 SFT 与 400 步 PERM 启发式 GRPO，在 4B 底座进行 25,600 次 RL 采样并完成 Metal 推理 smoke。后续质量评测与技术演进统一见 [SolaceAI v3](../solace_v3/REPORT_V3.md)。
 
-## 复用 4B 网关
+## 现有网关与历史权重复现
 
 旧网关使用 vLLM-Metal，并以 OpenAI 兼容接口提供 `solace-emotion` 与 `solace-response`。同一 4B 基座供两个适配器复用；回答接口支持 SSE。Python 线下入口和 Java 模型服务可按配置连接该网关。
 
