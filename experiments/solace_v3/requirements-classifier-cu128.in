@@ -1,0 +1,2 @@
+-r requirements-classifier-common.in
+torch==2.7.1+cu128

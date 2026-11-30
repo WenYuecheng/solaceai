@@ -2,7 +2,7 @@
 
 本模块结合本地部署的领域微调模型，为多智能体状态图提供轻量级的情绪初筛观测特征：
 1. 四分类情绪标签空间：'正常', '焦虑', '低落', '高风险'；
-2. 本地推理隔离：强制使用本地 Ollama 端点，防御向外部付费 API 泄露学生心理隐私；
+2. 本地推理入口：应用可注入 vLLM-Metal 的 `solace-emotion`，内置客户端连接本地 Ollama；
 3. 纯观测辅助定位：情绪分类结果作为 `MainAgent` 决策时的输入观测特征之一，
    但不替代 `SafetyAgent` 独立决定最终的风险等级；
 4. 容错降级机制：当本地分类器不可用或超时时，安全标记为 'unavailable' 并由启发式规则与大模型兜底。
@@ -12,7 +12,7 @@ import time
 import httpx
 
 from app.schemas.dtos import AiMessage
-from app.services.privacy import PrivacySanitizer
+from apps.offline.emotion_prompt import emotion_messages
 
 # 系统支持的四分类标准情绪输出标签元组
 LABELS = ('正常', '焦虑', '低落', '高风险')
@@ -46,13 +46,7 @@ class EmotionClassifier:
         Raises:
             ValueError: 当模型输出不在预设合法标签集合内时抛出。
         """
-        result = self.client.complete([
-            AiMessage(role='system', content='你是一个严格遵守指令的中文文本分类助手。'),
-            AiMessage(
-                role='user',
-                content='分析用户文本情绪，只能输出：正常、焦虑、低落、高风险\n\n用户文本：' + PrivacySanitizer().sanitize(text),
-            ),
-        ]).strip()
+        result = self.client.complete([AiMessage(**message) for message in emotion_messages(text)]).strip()
         if result not in LABELS:
             raise ValueError('Invalid emotion classifier output')
         return result

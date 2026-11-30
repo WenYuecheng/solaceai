@@ -2,7 +2,7 @@
 
 2026-11-29 · 中文心理支持对话后训练与技术演进
 
-本报告记录共享 Qwen3-1.7B 方案中的**支持性回答**分支。情绪分类使用同一底座的独立任务适配器，分类指标将在该适配器完成后单独记录。 [双任务模型路径](../../docs/guide.md#模型路径)
+本报告记录共享 Qwen3-1.7B 方案中的**支持性回答**分支。情绪分类使用同一底座的独立任务适配器，其训练、留出评测与本机接入见四分类训练报告。 [四分类训练报告](REPORT_CLASSIFIER.md) · [双任务模型路径](../../docs/guide.md#模型路径)
 
 SolaceAI v3 用两套冻结的 8B 评分器训练一套 1.7B 对话策略，把通用偏好、咨询者与来访者双视角共情、生成规范分开建模。单张 NVIDIA L4 支撑 71 个有日志的 RL 更新、4,544 次采样，按 24 题开发集选出 **第 60 步**。最终模型在两套留出基准的匿名评审中分别赢下同底座 Base **32/45（71.11%）** 和 **91/120（75.83%）**，同时在 185 题上的生成均长由 264.4 字降至 202.8 字。结果展示了一条在消费端部署尺度上提高中文心理支持回应质量的后训练路径。
 
@@ -130,7 +130,7 @@ CPsyCounE 主要贡献来自专业性（1.5889 → 1.9444）与真实感（1.444
 
 - **构建数据**。运行 `python -m experiments.qwen3_bonus.data fetch` 按 [源数据清单](../qwen3_bonus/configs/sources.json) 获取 PsyDTCorpus，将冻结的历史边界开发／测试 JSONL 置于 `experiments/qwen3_bonus/artifacts/perm-grpo-20261024/data/`。运行 `python -m experiments.solace_v3.prepare_data_v3 --tokenizer /path/to/qwen3-1.7b-tokenizer`，用发布的 [划分清单](evidence/dataset_manifest.json) 对照各文件 SHA-256。
 - **训练**。单卡 CUDA 环境按顺序运行 `python -m experiments.solace_v3.train_v3` 的 `profile`、`download-models`、`calibrate`、`stage1-sft` 和 `stage2-gspo`。L4 以 `--max-steps 100 --save-every 20` 调用最后一阶段，参考模型路径采用 SFT 结果中的 `stage2_start_dir`。已配置 Colab CLI 时可由 `python -m experiments.solace_v3.run_colab_v3 --gpu L4 --max-steps 100 --save-every 20` 执行编排。完整模型仓库与 revision 在 [训练摘要](evidence/training_summary.json) 中。
-- **加载最终权重**。保留 `artifacts/models/qwen3-1.7b-hf/`、`artifacts/remote_run/stage1_sft/sft_adapter/`、`artifacts/remote_run/stage2_gspo/best_adapter/`。摘要列出两个 BF16 分片与两套适配器的 SHA-256。Stage 1 在这里是最终模型的必要组成。Apple Silicon 在独立环境安装 `mlx-lm`、`numpy`、`huggingface-hub` 后，使用 `python -m experiments.solace_v3.export_and_eval_v3 build-mlx --out-dir /path/to/new-captures`。
+- **加载最终权重**。本地保留 Qwen3-1.7B BF16 底座与 `classifier_handoff/solace-response` 中的 rank-64 回答适配器。部署可直接挂载。复现 BF16 + FP32 双残差评测时，用 `python -m experiments.solace_v3.pack_response_adapter --restore --source /path/to/solace-response --output /path/to/reference-stages` 还原 Stage 1 与 Step 60 权重。恢复器会核验两份原始权重的 SHA-256。Apple Silicon 可运行 `python -m experiments.solace_v3.export_and_eval_v3 build-mlx --remote-run /path/to/reference-stages --out-dir /path/to/new-captures`。 [恢复脚本](pack_response_adapter.py)
 - **复算评测**。在同一输出路径生成新 captures，依次使用 `make-sheets` 和 `finalize-report`，后一阶段读取按匿名表填好的四维分与排序。给各次运行使用独立 captures 目录，因为采集脚本按题 ID 复用已有回复。仓库发布训练源码、聚合评分和图表，原始语料和权重按各自来源准备，回复与评审盲码由复现流程生成。图表生成入口为 `python -m experiments.solace_v3.plot_report`。本报告的正式汇总由本机留存的 555 份生成、匿名表与评分记录重新计算验证。留存评审记录覆盖逐题分数与排序，评审服务版本与独立人类复评属于不同证据。
 
 ## 7. 工程与发布演进
@@ -140,7 +140,8 @@ CPsyCounE 主要贡献来自专业性（1.5889 → 1.9444）与真实感（1.444
 | 10 月 26–28 日 | GitHub 首次导入，修订评测参数与图表，更新 Apple Silicon 推理依赖至 vLLM-Metal 0.32.0。 [Git 历史](https://github.com/WenYuecheng/solaceai/commits/15140ade277525c3aa98878efc21635e322fb086/) |
 | 11 月 16–18 日 | 补充真实前端截图；发布独立 Java 后端，与 Python 共用 Vue 前端。 [Python 发布](https://github.com/WenYuecheng/solaceai/commit/3676d5b665d2a7127ba4ac131e5e22bb3203781f) · [Java 发布](https://github.com/WenYuecheng/solaceai/commit/7cedfd64076af5981978f8abcd11592a7cb474a2) |
 | 11 月 25 日 | 同步双 Profile 环境示例、发布脚本与对外说明。 [配置与打包](https://github.com/WenYuecheng/solaceai/commit/b8889d2) · [文档](https://github.com/WenYuecheng/solaceai/commit/15140ad) |
-| 11 月 26–29 日 | 本地保存 Colab v2 训练与 Metal smoke，随后完成 v3 训练、端侧评估和文档整理。v3 回答通过独立 BF16 MLX 入口验证。应用侧规划在 Qwen3-1.7B 共享底座上分别接入分类与回答，分类权重交付后验证双任务网关。 [系统架构](../../docs/guide.md) |
+| 11 月 26–29 日 | 完成 v3 回答后训练与独立 BF16 MLX 留出评估。 |
+| 11 月 30 日 | 完成共享底座的四分类 BF16 SFT，同机验证分类与回答适配器交替推理及应用兜底。 [四分类训练报告](REPORT_CLASSIFIER.md) · [系统架构](../../docs/guide.md) |
 
 ## 参考工作
 

@@ -1,0 +1,11 @@
+{
+  "model_path": "/absolute/path/to/qwen3-1.7b-hf",
+  "emotion_adapter": "/absolute/path/to/trained-run/solace-emotion",
+  "response_adapter": "/absolute/path/to/solace-response",
+  "engine_executable": "/absolute/path/to/metal-env/bin/vllm",
+  "gateway_port": 18191,
+  "engine_port": 18192,
+  "base_model": "Qwen/Qwen3-1.7B",
+  "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "local_token": null
+}

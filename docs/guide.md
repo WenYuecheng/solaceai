@@ -44,12 +44,21 @@ flowchart LR
 
 ## 模型路径
 
-端侧方案采用 **一个 Qwen3-1.7B 共享基座、两个任务适配器**。情绪分类提供标签供风险评估使用，支持性回答负责生成对话。两条任务分别训练和验证。
+端侧方案采用 **一个 Qwen3-1.7B BF16 底座、两个任务适配器**。情绪分类提供辅助标签，风险规则和业务流程沿应用图执行。回答分支按请求生成中文支持性对话。
+
+```mermaid
+flowchart LR
+    App["线下应用"] --> Rule["高风险规则前置"]
+    Rule --> Emotion["solace-emotion · 四类标签"]
+    App --> Response["solace-response · SSE 回答"]
+    Emotion --> Engine["vLLM-Metal · 共享 BF16 底座"]
+    Response --> Engine
+```
 
 | 路径 | 工作方式 |
 | --- | --- |
 | Python 应用云端路径 | `CHAT_BACKEND=cloud` 是代码默认值；供应商、角色路由和额度按 Profile 配置。 |
-| 情绪分类 · `solace-emotion` | 在 Qwen3-1.7B 上训练任务适配器。分类权重交付后单独进行分类回归与网关接入验证。 |
-| 支持性回答 · `solace-response` | 采用已完成评测的 Qwen3-1.7B v3 回答方案。当前评测在 BF16 底座上叠加 SFT 与 Step 60 RL 残差。 |
+| 情绪分类 · `solace-emotion` | rank-8 BF16 SFT 适配器，输出正常、焦虑、低落、高风险。两套留出集与应用四类标签验收通过。 |
+| 支持性回答 · `solace-response` | SFT 与 Step 60 RL 残差拼接为 rank-64，静态挂载到同一底座；原始 BF16 + FP32 双残差评测可从合并权重精确还原。 |
 
-Python 与 Java 沿用本地网关的模型别名。现有网关实现对应已验证的历史权重，1.7B 双任务组合将在分类训练完成后做替换验证。 [应用模型适配](../packages/core/app/services/chat_backends.py) · [网关接口](../experiments/qwen3_bonus/README.md) · [v3 回答评测](../experiments/solace_v3/REPORT_V3.md)
+本机 vLLM-Metal 已验证两套适配器同驻与交替推理。Python 应用层通过四类标签、流式回答和规则兜底验收。Java 的本地模型客户端可连接相同的 OpenAI 兼容接口。 [应用模型适配](../packages/core/app/services/chat_backends.py) · [网关配置与验收](../deploy/README.md#5-apple-silicon-双-lora-网关) · [训练结果](evaluation.md#端侧模型评测)

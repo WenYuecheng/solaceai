@@ -36,7 +36,7 @@ java -jar target/solaceai-0.1.0.jar --management.health.redis.enabled=false \
 
 ## 模型训练与应用接入
 
-Qwen3-1.7B Dual-8B PERM-GSPO-GDPO 的 BF16 实验入口、结果和复现步骤见 [SolaceAI v3 实验报告](../experiments/solace_v3/REPORT_V3.md)。端侧方案使用一个 Qwen3-1.7B 底座，分别适配情绪分类和支持性回答。Java 沿用上述网关接口，分类适配器训练完成后验证双任务权重接入。
+端侧网关共享一份 Qwen3-1.7B BF16 底座，以 `solace-emotion` 和 `solace-response` 提供分类与流式回答。Java 可按上述客户端设置连接相同的 OpenAI 兼容接口。项目实测中，分类 LoRA 达到 400 条合成回归集 **98.25%**、40 条边界挑战集 **100%**；支持性回答在 CPsyCounE 和 PsyDTCorpus 相对同底座的配对胜率为 **71.11%** 和 **75.83%**。 [分类报告](../experiments/solace_v3/REPORT_CLASSIFIER.md) · [回答报告](../experiments/solace_v3/REPORT_V3.md) · [网关配置](../deploy/README.md#5-apple-silicon-双-lora-网关)
 
 ## 核心能力对齐
 

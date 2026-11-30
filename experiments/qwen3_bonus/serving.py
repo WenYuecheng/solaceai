@@ -28,6 +28,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.background import BackgroundTask
 
 from experiments.qwen3_bonus.common import ROOT, sha256
+from experiments.solace_v3 import classifier_assets
 
 BASE_MODEL = 'Qwen/Qwen3-4B-Instruct-2507'
 BASE_REVISION = 'cdbee75f17c01a7cc42f958dc650907174af0554'
@@ -67,7 +68,9 @@ class ServingConfig:
     local_token: str | None = None
 
     def __post_init__(self):
-        if self.base_model != BASE_MODEL or self.base_revision != BASE_REVISION:
+        if (self.base_model, self.base_revision) not in (
+            (BASE_MODEL, BASE_REVISION), (classifier_assets.BASE_MODEL, classifier_assets.BASE_REVISION),
+        ):
             raise ValueError('Only the pinned Qwen3 base is supported')
         for name in ('model_path', 'emotion_adapter', 'response_adapter'):
             if not Path(getattr(self, name)).is_absolute():
@@ -106,9 +109,18 @@ class ServingConfig:
     def engine_url(self):
         return loopback_url(f'http://127.0.0.1:{self.engine_port}')
 
+    @property
+    def shared_bf16(self) -> bool:
+        return self.base_model == classifier_assets.BASE_MODEL
+
 
 def validate_artifacts(config: ServingConfig) -> None:
     root = Path(config.model_path)
+    if config.shared_bf16:
+        classifier_assets.verify_base(root)
+        classifier_assets.verify_adapter(Path(config.emotion_adapter), 'emotion')
+        classifier_assets.verify_adapter(Path(config.response_adapter), 'response')
+        return
     metadata = json.loads((root / 'config.json').read_text())
     quantization = metadata.get('quantization', metadata.get('quantization_config', {}))
     if quantization.get('bits') != 4 or metadata.get('model_type') != 'qwen3':
@@ -161,10 +173,12 @@ def engine_argv(config: ServingConfig) -> list[str]:
             '--enable-lora', '--lora-modules',
             f'solace-emotion={config.emotion_adapter}',
             f'solace-response={config.response_adapter}',
-            '--max-loras', '2', '--max-lora-rank', '8',
+            '--max-loras', '2', '--max-lora-rank', '64' if config.shared_bf16 else '8',
             '--max-model-len', '2048', '--max-num-seqs', '1',
             '--max-num-batched-tokens', '512', '--gpu-memory-utilization', '0.45',
-            '--no-enable-log-requests']
+            '--no-enable-log-requests',
+            *(['--dtype', 'bfloat16', '--lora-dtype', 'bfloat16',
+               '--default-chat-template-kwargs', '{"enable_thinking":false}'] if config.shared_bf16 else [])]
 
 
 def child_environment() -> dict[str, str]:
@@ -380,10 +394,14 @@ def create_gateway(config: ServingConfig, *, manager=None, client=None) -> FastA
 
     @asynccontextmanager
     async def lifespan(app):
-        yield
-        await manager.close()
-        if client is None:
-            await upstream.aclose()
+        try:
+            yield
+        finally:
+            try:
+                await manager.close()
+            finally:
+                if client is None:
+                    await upstream.aclose()
 
     app = FastAPI(title='Optional Qwen3 dual LoRA loopback gateway', lifespan=lifespan)
     app.state.engine_manager = manager

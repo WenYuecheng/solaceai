@@ -1,10 +1,25 @@
 # SolaceAI 系统评测
 
-系统评测覆盖证据检索、检索增强回答和执行回执。共享 Qwen3-1.7B 底座下，情绪分类与支持性回答分别评估。本文链接的 v3 双基准匿名评审对应支持性回答；分类回归在新适配器训练完成后更新。 [v3 模型实验、统计和图表](../experiments/solace_v3/REPORT_V3.md)
+SolaceAI 分别度量端侧模型质量、证据检索效果和应用执行链路。共享 Qwen3-1.7B 的分类与回答使用各自的留出数据和评测协议。
 
-## 情绪分类
+## 端侧模型评测
 
-历史 Qwen3-4B 分类实验在 400 条合成测试样本上的准确率为 **98.75% → 99.75%**（Base → 分类 LoRA），Macro-F1 为 **0.987497 → 0.997500**。共享 Qwen3-1.7B 的分类分支将沿用独立的回归评测流程。 [历史分类报告](https://github.com/WenYuecheng/solaceai/blob/15140ade277525c3aa98878efc21635e322fb086/experiments/qwen3_bonus/docs/REPORT.md)
+### 情绪分类
+
+在本机 vLLM-Metal 上，原始 Qwen3-1.7B BF16 底座和最终分类 LoRA 使用相同提示与解码设置。
+
+| 留出集 | 同底座准确率 | LoRA 准确率 | Macro-F1（底座 → LoRA） | LoRA 高风险召回 |
+| --- | ---: | ---: | ---: | ---: |
+| 400 条合成回归 | 58.00% | **98.25%（393/400）** | 0.5176 → **0.9825** | **100/100** |
+| 40 条边界挑战 | 50.00% | **100%（40/40）** | 0.4073 → **1.0000** | **10/10** |
+
+![同底座分类准确率与 Macro-F1](images/v3/classifier/benchmark.png)
+
+两套数据的输出均符合四标签接口。回归集与挑战集高风险误报分别为 2/300 和 0/30。训练方法、选点、配对计数和误差分布见分类报告。 [四分类训练报告](../experiments/solace_v3/REPORT_CLASSIFIER.md) · [可复算汇总](../experiments/solace_v3/evidence/classifier_summary.json)
+
+### 支持性回答
+
+v3 最终策略在 CPsyCounE 和 PsyDTCorpus 两套留出集的匿名模型评审中，对同底座原始模型分别取得 **71.11%（32/45）** 和 **75.83%（91/120）** 的配对胜率。回答报告记录评分量表、Bootstrap 区间和 BF16 运行时残差配置。 [回答训练与评测](../experiments/solace_v3/REPORT_V3.md) · [汇总数据](../experiments/solace_v3/evidence/evaluation.json)
 
 ## 检索评测
 
@@ -38,4 +53,12 @@
 | 工程执行 | 应用请求 | 回执、运行轨迹、事件流与持久化一致性 |
 | 单模型对话 | v3 Base／SFT／RL | CPsyCounE、PsyDTCorpus、配对胜率／区间与输出行为 |
 
-评测入口、数据配置与路径见 [evaluation 目录](../evaluation/README.md)。应用 Profile 与当前架构见 [系统架构](guide.md)。
+## 评测入口
+
+| 任务 | 入口 |
+| --- | --- |
+| 系统与检索 | [评测套件](../evaluation/suites/) · [运行配置](../evaluation/configs/) · [标注指南](../evaluation/annotations/标注指南.md) |
+| 四分类 | [本机逐题评测](../experiments/solace_v3/classifier_local.py) · [聚合与绘图](../experiments/solace_v3/plot_classifier_report.py) |
+| v3 回答 | [BF16 采集、匿名表与结果汇总](../experiments/solace_v3/export_and_eval_v3.py) |
+
+系统数据与产物分别组织于 `evaluation/data/` 和 `evaluation/results/`。模型实验使用独立的冻结划分和运行目录。 [系统架构](guide.md)

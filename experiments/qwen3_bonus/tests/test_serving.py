@@ -60,6 +60,24 @@ class ReadyManager:
         self.serial.release()
 
 
+def test_gateway_lifespan_closes_owned_engine_on_probe_error():
+    async def run():
+        manager = ReadyManager()
+        closed = asyncio.Event()
+
+        async def close():
+            closed.set()
+
+        manager.close = close
+        app = serving.create_gateway(config(), manager=manager)
+        with pytest.raises(RuntimeError, match='probe error'):
+            async with app.router.lifespan_context(app):
+                raise RuntimeError('probe error')
+        assert closed.is_set()
+
+    asyncio.run(run())
+
+
 def test_gateway_bounds_and_auth():
     async def run():
         seen = []

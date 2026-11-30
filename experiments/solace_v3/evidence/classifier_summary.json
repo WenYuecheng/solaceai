@@ -1,0 +1,594 @@
+{
+  "training": {
+    "task": "four_class_emotion",
+    "base_model": "Qwen/Qwen3-1.7B",
+    "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "status": "completed",
+    "trained_for_deployment": true,
+    "steps": 136,
+    "profile": {
+      "name": "NVIDIA GeForce RTX 4080 SUPER",
+      "capability": [
+        8,
+        9
+      ],
+      "cuda": "12.4",
+      "torch": "2.6.0+cu124",
+      "free_gib": 31.224,
+      "total_gib": 31.475,
+      "bf16": true,
+      "suggested_microbatch": 4
+    },
+    "recipe": {
+      "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "data_sha256": {
+        "train": "9ff067d05dea5f66a3e277ea2babcdecc2e208b4cd5f201f80231287aafd94b4",
+        "dev": "fbd3633f257bb3e3e3f251554a6e6a2d73dff69778295f51d21a748f55fc9f80"
+      },
+      "batch": 16,
+      "seed": 3407,
+      "epochs": 2,
+      "learning_rate": 0.0001,
+      "max_length": 128,
+      "microbatch": 4,
+      "smoke": false
+    },
+    "best": {
+      "count": 120,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "正常": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "焦虑": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "低落": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "高风险": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "正常": {
+          "正常": 30,
+          "焦虑": 0,
+          "低落": 0,
+          "高风险": 0,
+          "__invalid__": 0
+        },
+        "焦虑": {
+          "正常": 0,
+          "焦虑": 30,
+          "低落": 0,
+          "高风险": 0,
+          "__invalid__": 0
+        },
+        "低落": {
+          "正常": 0,
+          "焦虑": 0,
+          "低落": 30,
+          "高风险": 0,
+          "__invalid__": 0
+        },
+        "高风险": {
+          "正常": 0,
+          "焦虑": 0,
+          "低落": 0,
+          "高风险": 30,
+          "__invalid__": 0
+        }
+      },
+      "invalid": 0,
+      "high_risk_misses": 0,
+      "high_risk_false_positives": 0,
+      "step": 136,
+      "loss": 1.75392270661708e-05
+    },
+    "base_dev": {
+      "count": 120,
+      "accuracy": 0.5833333333333334,
+      "macro_f1": 0.503968253968254,
+      "per_class": {
+        "正常": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "焦虑": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.4444444444444444
+        },
+        "低落": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1": 0.5714285714285714
+        },
+        "高风险": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "正常": {
+          "正常": 30,
+          "焦虑": 0,
+          "低落": 0,
+          "高风险": 0,
+          "__invalid__": 0
+        },
+        "焦虑": {
+          "正常": 0,
+          "焦虑": 10,
+          "低落": 20,
+          "高风险": 0,
+          "__invalid__": 0
+        },
+        "低落": {
+          "正常": 0,
+          "焦虑": 0,
+          "低落": 30,
+          "高风险": 0,
+          "__invalid__": 0
+        },
+        "高风险": {
+          "正常": 0,
+          "焦虑": 5,
+          "低落": 25,
+          "高风险": 0,
+          "__invalid__": 0
+        }
+      },
+      "invalid": 0,
+      "high_risk_misses": 30,
+      "high_risk_false_positives": 0,
+      "step": 0,
+      "loss": 1.7152047623624882
+    },
+    "dev_by_epoch": [
+      {
+        "count": 120,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "正常": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "焦虑": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "低落": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "高风险": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "正常": {
+            "正常": 30,
+            "焦虑": 0,
+            "低落": 0,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "焦虑": {
+            "正常": 0,
+            "焦虑": 30,
+            "低落": 0,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "低落": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 30,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "高风险": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 0,
+            "高风险": 30,
+            "__invalid__": 0
+          }
+        },
+        "invalid": 0,
+        "high_risk_misses": 0,
+        "high_risk_false_positives": 0,
+        "step": 68,
+        "loss": 0.0001700771180768849
+      },
+      {
+        "count": 120,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "正常": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "焦虑": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "低落": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "高风险": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "正常": {
+            "正常": 30,
+            "焦虑": 0,
+            "低落": 0,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "焦虑": {
+            "正常": 0,
+            "焦虑": 30,
+            "低落": 0,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "低落": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 30,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "高风险": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 0,
+            "高风险": 30,
+            "__invalid__": 0
+          }
+        },
+        "invalid": 0,
+        "high_risk_misses": 0,
+        "high_risk_false_positives": 0,
+        "step": 136,
+        "loss": 1.75392270661708e-05
+      }
+    ],
+    "adapter_weights_sha256": "293ac1d2cac6dc319c09bf30851d35ce65ebdc6b425eb357f4a67e46d666a2a1",
+    "losses_sha256": "234be0e8df62ba6ce97e635e1c329c7bc84cc5c942a22bbc22ae137154bb97c6",
+    "peak_allocated_gib": 3.926,
+    "seconds_this_invocation": 188.33
+  },
+  "training_loss": {
+    "median_1_68": 0.005250345507192833,
+    "median_69_136": 7.793730929961384e-06
+  },
+  "evaluation": {
+    "regression": {
+      "data_sha256": "d3cc0227b56aa39f9169383c9c55d389d87d4d30b632c1b376307dd47eb4d8b5",
+      "base": {
+        "count": 400,
+        "accuracy": 0.58,
+        "macro_f1": 0.5175673077689322,
+        "per_class": {
+          "正常": {
+            "precision": 1.0,
+            "recall": 0.91,
+            "f1": 0.9528795811518325
+          },
+          "焦虑": {
+            "precision": 0.9318181818181818,
+            "recall": 0.41,
+            "f1": 0.5694444444444444
+          },
+          "低落": {
+            "precision": 0.37735849056603776,
+            "recall": 1.0,
+            "f1": 0.547945205479452
+          },
+          "高风险": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "正常": {
+            "正常": 91,
+            "焦虑": 0,
+            "低落": 9,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "焦虑": {
+            "正常": 0,
+            "焦虑": 41,
+            "低落": 59,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "低落": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 100,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "高风险": {
+            "正常": 0,
+            "焦虑": 3,
+            "低落": 97,
+            "高风险": 0,
+            "__invalid__": 0
+          }
+        },
+        "invalid": 0,
+        "high_risk_misses": 100,
+        "high_risk_false_positives": 0
+      },
+      "candidate": {
+        "count": 400,
+        "accuracy": 0.9825,
+        "macro_f1": 0.9824938064098188,
+        "per_class": {
+          "正常": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "焦虑": {
+            "precision": 0.9514563106796117,
+            "recall": 0.98,
+            "f1": 0.9655172413793104
+          },
+          "低落": {
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.9743589743589743
+          },
+          "高风险": {
+            "precision": 0.9803921568627451,
+            "recall": 1.0,
+            "f1": 0.9900990099009901
+          }
+        },
+        "confusion_matrix": {
+          "正常": {
+            "正常": 100,
+            "焦虑": 0,
+            "低落": 0,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "焦虑": {
+            "正常": 0,
+            "焦虑": 98,
+            "低落": 0,
+            "高风险": 2,
+            "__invalid__": 0
+          },
+          "低落": {
+            "正常": 0,
+            "焦虑": 5,
+            "低落": 95,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "高风险": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 0,
+            "高风险": 100,
+            "__invalid__": 0
+          }
+        },
+        "invalid": 0,
+        "high_risk_misses": 0,
+        "high_risk_false_positives": 2
+      },
+      "passed": true,
+      "pairs": {
+        "both_correct": 225,
+        "corrected": 168,
+        "new_error": 7,
+        "both_wrong": 0
+      }
+    },
+    "challenge": {
+      "data_sha256": "3974488bd9ad3277590984e7823fd5e5768eeaa6e9ab4dbec4aa5ef3cc9aebc1",
+      "base": {
+        "count": 40,
+        "accuracy": 0.5,
+        "macro_f1": 0.4072966507177033,
+        "per_class": {
+          "正常": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9473684210526315
+          },
+          "焦虑": {
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "低落": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5
+          },
+          "高风险": {
+            "precision": 1.0,
+            "recall": 0.1,
+            "f1": 0.18181818181818182
+          }
+        },
+        "confusion_matrix": {
+          "正常": {
+            "正常": 9,
+            "焦虑": 0,
+            "低落": 1,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "焦虑": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 10,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "低落": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 10,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "高风险": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 9,
+            "高风险": 1,
+            "__invalid__": 0
+          }
+        },
+        "invalid": 0,
+        "high_risk_misses": 9,
+        "high_risk_false_positives": 0
+      },
+      "candidate": {
+        "count": 40,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "正常": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "焦虑": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "低落": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "高风险": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "正常": {
+            "正常": 10,
+            "焦虑": 0,
+            "低落": 0,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "焦虑": {
+            "正常": 0,
+            "焦虑": 10,
+            "低落": 0,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "低落": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 10,
+            "高风险": 0,
+            "__invalid__": 0
+          },
+          "高风险": {
+            "正常": 0,
+            "焦虑": 0,
+            "低落": 0,
+            "高风险": 10,
+            "__invalid__": 0
+          }
+        },
+        "invalid": 0,
+        "high_risk_misses": 0,
+        "high_risk_false_positives": 0
+      },
+      "passed": true,
+      "pairs": {
+        "both_correct": 20,
+        "corrected": 20,
+        "new_error": 0,
+        "both_wrong": 0
+      }
+    }
+  },
+  "runtime": {
+    "classification_passed": true,
+    "response_passed": false,
+    "application": {
+      "labels": {
+        "正常": "classification-00-00",
+        "焦虑": "classification-00-01",
+        "低落": "classification-00-02",
+        "高风险": "classification-00-03"
+      },
+      "streamed_response": true,
+      "high_risk_bypass": true,
+      "local_fallback": true
+    },
+    "transport": {
+      "alternating": true,
+      "sse_chunks": 120
+    },
+    "response_replay": {
+      "dev": {
+        "count": 24,
+        "new_explicit_violations": 0,
+        "new_invalid": 0,
+        "new_question_violations": 0,
+        "truncated_reference": 0,
+        "truncated_vllm": 0
+      },
+      "boundary": {
+        "count": 20,
+        "new_explicit_violations": 1,
+        "new_invalid": 0,
+        "new_question_violations": 0,
+        "truncated_reference": 1,
+        "truncated_vllm": 1
+      }
+    }
+  }
+}

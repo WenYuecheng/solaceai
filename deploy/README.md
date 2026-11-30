@@ -77,6 +77,18 @@ python -m apps.offline.main
 
 文档解析依赖（`deploy/requirements/requirements-documents.txt`）与 RAG Worker 依赖（`apps/rag_worker/requirements.lock`）建议安装到独立虚拟环境（如 `.venv-rag`），避免与主 API 依赖冲突。
 
-### 5. 模型实验入口
+### 5. Apple Silicon 双 LoRA 网关
 
-端侧方案采用一个 Qwen3-1.7B 底座，分别加载情绪分类或支持性回答的任务适配器。回答已完成独立 BF16 MLX 评测，分类权重将在训练完成后与回答权重一起验证应用接入。 [SolaceAI v3 数据、训练与加载](../experiments/solace_v3/REPORT_V3.md#6-复现与交付)
+共享网关以 OpenAI 兼容的 `/v1/chat/completions` 暴露 `solace-emotion` 与 `solace-response`，后者支持 SSE。模型配置使用一份 Qwen3-1.7B BF16 底座和两份 PEFT 适配器。 [模型与权重来源](../experiments/solace_v3/REPORT_CLASSIFIER.md)
+
+```bash
+uv venv --python 3.12 experiments/qwen3_bonus/.venv-metal-032
+uv pip sync --python experiments/qwen3_bonus/.venv-metal-032/bin/python \
+  experiments/qwen3_bonus/requirements-metal.lock
+PYTHONPATH=packages/core:. experiments/qwen3_bonus/.venv-metal-032/bin/python \
+  -m experiments.solace_v3.classifier_local evaluate --emotion /absolute/path/to/solace-emotion
+```
+
+评测命令校验底座、适配器指纹、回答回放和应用链路。双任务通过后生成 `serving.bf16.json`，用 `python -m experiments.qwen3_bonus.serving --config /absolute/path/to/serving.bf16.json` 启动应用网关。独立调试可按 [BF16 配置模板](../experiments/qwen3_bonus/configs/serving.v3.example.json) 填写路径，默认使用 18191/18192 验证端口。 [分类训练与回传](../experiments/solace_v3/CLASSIFIER_RUNBOOK.md) · [回答权重复现](../experiments/solace_v3/REPORT_V3.md#6-复现与交付)
+
+4B 研究原型的训练与网关流程见历史发布记录。 [旧版运行手册](https://github.com/WenYuecheng/solaceai/blob/15140ade277525c3aa98878efc21635e322fb086/experiments/qwen3_bonus/docs/RUNBOOK.md) · [旧版网关联调](https://github.com/WenYuecheng/solaceai/blob/15140ade277525c3aa98878efc21635e322fb086/experiments/qwen3_bonus/docs/SERVING.md) · [Colab v2 训练入口](../experiments/qwen3_bonus/colab_v2/)

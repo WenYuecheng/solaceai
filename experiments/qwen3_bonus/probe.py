@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 from experiments.qwen3_bonus.common import output_path, write_json
-from experiments.qwen3_bonus.serving import BASE_MODEL, BASE_REVISION, MODELS, EngineManager, ServingConfig, validate_artifacts
+from experiments.qwen3_bonus.serving import MODELS, EngineManager, ServingConfig, validate_artifacts
 
 
 def prerequisites(config: ServingConfig) -> dict:
@@ -34,7 +34,7 @@ def prerequisites(config: ServingConfig) -> dict:
             'apple_silicon': apple_silicon, 'packages': versions,
             'artifacts_valid': artifact_error is None, 'artifact_error_type': artifact_error,
             'ready_for_live_probe': apple_silicon and all(versions.values()) and artifact_error is None,
-            'base_model': BASE_MODEL, 'base_revision': BASE_REVISION,
+            'base_model': config.base_model, 'base_revision': config.base_revision,
             'models': list(MODELS), 'genuine_inference': False,
             'release_gate_passed': False}
 
