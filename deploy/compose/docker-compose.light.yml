@@ -1,0 +1,54 @@
+name: solaceai-light
+services:
+  app:
+    image: ${SOLACEAI_IMAGE:-solaceai-app:light}
+    env_file: ../env/.env.light
+    environment:
+      DATABASE_URL: sqlite:////app/data/solaceai.sqlite
+      REDIS_URL: redis://redis:6379/0
+      KNOWLEDGE_BACKEND: chroma_bm25
+      KNOWLEDGE_CHUNK_SIZE: "300"
+      KNOWLEDGE_CHUNK_OVERLAP: "40"
+      KNOWLEDGE_PARENT_CHUNK_SIZE: "1200"
+      KNOWLEDGE_VECTOR_ENABLED: "true"
+      KNOWLEDGE_VECTOR_REQUIRED: "true"
+      CHROMA_PERSIST_DIR: /app/data/chroma
+      CHROMA_COLLECTION_NAME: ${CHROMA_COLLECTION_NAME:-solaceai_glm_embedding3_1024}
+      AGENT_CHECKPOINT_PATH: /app/data/checkpoints.sqlite
+      AGENT_MEMORY_PATH: /app/data/memory.sqlite
+      API_BUDGET_PATH: /app/data/api-budget.sqlite
+      API_BUDGET_CNY: "null"
+      EMOTION_CLASSIFIER_ENABLED: "false"
+      LOCAL_RAG_AUTOSTART: "false"
+      RERANKER_ENABLED: "false"
+      KNOWLEDGE_REWRITE_ENABLED: "false"
+      KNOWLEDGE_CONTEXTUAL_ENABLED: "false"
+      EXCEL_PATH: /app/data/solaceai-risk-ledger.xlsx
+      ALERT_EMAIL_DELIVERY_MODE: log
+    ports: ["127.0.0.1:8081:8080"]
+    volumes: ["../../data:/app/data"]
+    depends_on:
+      redis: {condition: service_healthy}
+    mem_limit: 1200m
+    restart: unless-stopped
+  redis:
+    image: redis:7.2-alpine
+    command: [redis-server, --maxmemory, 96mb, --maxmemory-policy, allkeys-lru]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    mem_limit: 160m
+    restart: unless-stopped
+  caddy:
+    image: caddy:2.10.2-alpine
+    profiles: [edge]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ../edge/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../edge/site:/srv:ro
+      - ../edge/data:/data
+      - ../edge/config:/config
+    mem_limit: 128m
+    restart: unless-stopped

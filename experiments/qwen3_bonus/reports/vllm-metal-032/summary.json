@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-28",
+  "scope": "offline local runtime only",
+  "packages": {
+    "vllm": "0.32.0+cpu",
+    "vllm-metal": "0.32.0",
+    "mlx": "0.32.2",
+    "mlx-lm": "0.32.0",
+    "torch": "2.13.0",
+    "transformers": "5.17.0"
+  },
+  "classification_cases": 4,
+  "alternating_requests": 12,
+  "identical_outputs": 12,
+  "stream_passed": true,
+  "idle_unload_passed": true,
+  "reload_passed": true,
+  "after_switch_passed": true,
+  "regression_tests": 51,
+  "rollback_config": "serving.local.before.json",
+  "rollback_runtime": ".venv-metal",
+  "lock_format": "Exact installed snapshot; official release URLs and fixed git revision, without per-package hashes."
+}

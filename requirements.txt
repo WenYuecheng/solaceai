@@ -1,0 +1,9 @@
+# Legacy combined development environment. Production uses apps/<profile>/requirements.lock.
+-r apps/online/requirements.lock
+pymilvus==2.6.17
+
+# Register source-checkout compatibility backends.
+-e packages/core
+-e apps/online
+-e apps/offline
+-e apps/rag_worker

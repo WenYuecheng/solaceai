@@ -91,4 +91,8 @@ PYTHONPATH=packages/core:. experiments/qwen3_bonus/.venv-metal-032/bin/python \
 
 评测命令校验底座、适配器指纹、回答回放和应用链路。双任务通过后生成 `serving.bf16.json`，用 `python -m experiments.qwen3_bonus.serving --config /absolute/path/to/serving.bf16.json` 启动应用网关。独立调试可按 [BF16 配置模板](../experiments/qwen3_bonus/configs/serving.v3.example.json) 填写路径，默认使用 18191/18192 验证端口。 [分类训练与回传](../experiments/solace_v3/CLASSIFIER_RUNBOOK.md) · [回答权重复现](../experiments/solace_v3/REPORT_V3.md#6-复现与交付)
 
-4B 研究原型的训练与网关流程见历史发布记录。 [旧版运行手册](https://github.com/WenYuecheng/solaceai/blob/15140ade277525c3aa98878efc21635e322fb086/experiments/qwen3_bonus/docs/RUNBOOK.md) · [旧版网关联调](https://github.com/WenYuecheng/solaceai/blob/15140ade277525c3aa98878efc21635e322fb086/experiments/qwen3_bonus/docs/SERVING.md) · [Colab v2 训练入口](../experiments/qwen3_bonus/colab_v2/)
+[vLLM-Metal 部署验收报告](VLLM_METAL_REPORT.md) · [4B 历史运行手册](../experiments/qwen3_bonus/docs/RUNBOOK.md) · [4B 历史网关联调](../experiments/qwen3_bonus/docs/SERVING.md)
+
+### 6. 传统 Compose 入口
+
+[开发编排](compose/docker-compose.yml) 使用根 Dockerfile 打包 Python 在线后端和仓库中的共享静态界面。[旧版轻量编排](compose/docker-compose.light.yml) 使用预构建镜像。运行前将 [轻量配置模板](env/.env.example) 复制为 deploy/env/.env.light，配置镜像、模型和向量服务。旧版 edge 配置对应独立的反向代理资源。新部署使用第 2 节或第 3 节的应用专属入口。

@@ -1,0 +1,392 @@
+{
+  "student-support-01.md": {
+    "title": "服务定位、适用边界与基本伦理",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-01",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-02.md": {
+    "title": "建立联系、倾听与安全的开场",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-02",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-03.md": {
+    "title": "情绪识别、表达与认知理解",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-03",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-04.md": {
+    "title": "WHO 技能一：锚定当下与感官定向",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-04",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-05.md": {
+    "title": "WHO 技能二：与困扰念头脱钩",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-05",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-06.md": {
+    "title": "WHO 技能三：价值澄清与承诺行动",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-06",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-07.md": {
+    "title": "WHO 技能四：自我友善与降低自责",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-07",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-08.md": {
+    "title": "WHO 技能五：容纳难受与接纳现实",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-08",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-09.md": {
+    "title": "认知重评、问题解决与行动规划",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-09",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-10.md": {
+    "title": "社会支持与同伴互助网络",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-10",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-11.md": {
+    "title": "新生入学、转学与环境适应",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-11",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-12.md": {
+    "title": "学业负担、拖延与学习节律",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-12",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-13.md": {
+    "title": "考试、答辩与公开表现焦虑",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-13",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-14.md": {
+    "title": "论文、科研、导师与学术伦理",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-14",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-15.md": {
+    "title": "就业选择、实习与职业不确定性",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-15",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-16.md": {
+    "title": "宿舍冲突、同学矛盾与边界沟通",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-16",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-17.md": {
+    "title": "友谊、孤独、社交焦虑与归属",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-17",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-18.md": {
+    "title": "亲密关系、分手与同意边界",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-18",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-19.md": {
+    "title": "家庭期待、代际差异与经济依赖",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-19",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-20.md": {
+    "title": "睡眠、疲劳与昼夜节律",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-20",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-21.md": {
+    "title": "运动、进食、身体形象与自我照顾",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-21",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-22.md": {
+    "title": "网络使用、游戏、社交媒体与数字比较",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-22",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-23.md": {
+    "title": "一般焦虑、持续担忧与不确定性",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-23",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-24.md": {
+    "title": "低落、兴趣下降、绝望与抑郁相关困扰",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-24",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-25.md": {
+    "title": "惊恐体验、躯体化不适与医学协作",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-25",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-26.md": {
+    "title": "强迫性想法、重复检查与求保证",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-26",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-27.md": {
+    "title": "霸凌、歧视、网络暴力与创伤知情支持",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-27",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-28.md": {
+    "title": "性骚扰、性暴力与关系中的强制",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-28",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-29.md": {
+    "title": "酒精、尼古丁及其他物质使用风险",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-29",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-30.md": {
+    "title": "失落、丧亲、灾害和突发事件后的支持",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-30",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-31.md": {
+    "title": "残障、慢性病与神经多样性友好支持",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-31",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-32.md": {
+    "title": "性别、文化、身份与差异敏感沟通",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-32",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-33.md": {
+    "title": "经济压力、资助、劳动与生活事件",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-33",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-34.md": {
+    "title": "自伤表达、无自杀意图自伤与升级判断",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-34",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-35.md": {
+    "title": "自杀危机、他伤威胁与紧急支持",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-35",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-36.md": {
+    "title": "学校心理中心、医疗、热线与求助导航",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-36",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-37.md": {
+    "title": "隐私、同意、记录、数据治理与人工交接",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-37",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-38.md": {
+    "title": "教师、辅导员、宿管、同伴守门人角色",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-38",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  },
+  "student-support-39.md": {
+    "title": "群体心理健康促进、课程与预防环境",
+    "url": "local://user-provided/knowledge-import",
+    "license": "用户提供的AI辅助原创整理；第三方出处不授予全文复用许可",
+    "section": "CH-39",
+    "page": null,
+    "version": "cleaned-2026-10-12",
+    "authors": "用户提供；AI辅助编写与自动清洗",
+    "content_type": "user_provided_ai_compilation"
+  }
+}
