@@ -71,7 +71,12 @@ def test_preparation_cli_without_passed_selection(tmp_path, monkeypatch):
         approved=perm_models.CANDIDATES['1.7b' if path==first else '0.6b']
         return {**approved,'model_path':str(path),'model_inventory_sha256':'c'*64}
     monkeypatch.setattr(perm_models,'verify_model',inventory)
-    monkeypatch.setattr(gdpo_watchdog,'launch_watchdog',lambda *a:receipts.append(a) or types.SimpleNamespace(pid=123))
+    def fake_watchdog(run, command, budget, stop, *, allow_preserve_allocation):
+        receipts.append((run, command, budget, stop))
+        assert allow_preserve_allocation is True
+        return types.SimpleNamespace(pid=123)
+
+    monkeypatch.setattr(gdpo_watchdog, 'launch_watchdog', fake_watchdog)
     monkeypatch.setattr(sys,'argv',['perm_launch','--base',str(base),'--data',str(data),'--preflight',str(preflight),
         '--run',str(tmp_path/'run'),'--reward-candidate',str(first),'--reward-candidate',str(second),
         '--hourly-rate','1','--billing-quantum-seconds','60','--rental-started-at',__import__('datetime').datetime.fromtimestamp(time.time()-1,__import__('datetime').timezone.utc).isoformat(),

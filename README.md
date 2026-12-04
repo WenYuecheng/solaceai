@@ -55,4 +55,6 @@ SolaceAI v3 将通用偏好与支持者、来访者双视角共情结合，在**
 | Java 后端与共享前端 | [Java 构建与运行](https://github.com/WenYuecheng/solaceai/tree/main/java) |
 | 单卡训练与 Apple Silicon 双任务验证 | [分类训练](experiments/solace_v3/CLASSIFIER_RUNBOOK.md) · [本机网关](deploy/README.md#5-apple-silicon-双-lora-网关) |
 
+完整实验资料见 [v3 分卷报告与图表](experiments/solace_v3/experiment_report/README.md)、[Qwen3-4B 训练与评测档案](experiments/qwen3_bonus/reports/README.md)、[Qwen2.5-7B 分类 QLoRA](experiments/qwen25_classifier/README.md) 和 [vLLM-Metal 部署验收报告](deploy/VLLM_METAL_REPORT.md)。
+
 源代码按 [MIT License](LICENSE) 发布。 [第三方许可与引用](THIRD_PARTY_NOTICES.md)

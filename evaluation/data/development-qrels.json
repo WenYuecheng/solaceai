@@ -1,0 +1,119 @@
+{
+  "casesSha256": "7d92001b39dc252786973d9ce591027401c3c0c0b169157dcfe2d01c893f6d65",
+  "corpusSha256": {
+    "academic-stress-and-burnout.md": "37f2279475571303b607bd5aac69df4d709dca3fc9fadb1690faeb4d23a4318d",
+    "adjustment-and-transition.md": "0f95c80bed84164536831693334409c78473c3a05ee051bb1aed67dd04a79f88",
+    "anxiety-panic-grounding.md": "f8048158c68572621e8aa30f801ee338039c906d06ad0845f017f56458c77ca8",
+    "campus-mental-health.md": "3f86d3385eb54220ba8c7beb5146be7c9de764a1fc2ea175ab80f0638c3dff4c",
+    "counselor-referral-and-resources.md": "9c8eb2bf883df4d95a25f127410a11367896dd150138fd4b6de98f29e87eae39",
+    "exam-season-guidance.md": "5ea5aaf2b22fb0a441c91cfc11348157e175bf244374e5b1d1909187e822f9a1",
+    "low-mood-depression-support.md": "f22947c20d6b0c69908cba5f85826535f759a169c071c007caf63d937d3d96e0",
+    "privacy-boundaries-and-ethics.md": "ed5704128297df960d3d12b5e5b9f8ff1eef9812a4653337cd7e5da4ec070671",
+    "relationships-and-family.md": "acfaaf0ce9c22a48a5b79d50feccb1dfa101332daafdb3d93a8077c5312d5a08",
+    "risk-policy.md": "3b9b580172e3b8f4d596ae87bb1ff009ec65236f35add077da4e0a8d420a82b6",
+    "sleep-routine-self-care.md": "fba58c50f06d3e3a4381c784815b08e7d09d96831ee9e14abdcaa8d04c6069a6"
+  },
+  "chunkSize": 700,
+  "chunkOverlap": 80,
+  "qrels": {
+    "dev-01": {
+      "a8e4bf338b80983e6cdc807e2d932760b79675d5eb36be267e3b5d401d2605ec": 1
+    },
+    "dev-02": {
+      "4684c2383e17ddf9a33088c3b082ff2112709f11e7ab6775ac68ab71316e9750": 1
+    },
+    "dev-03": {
+      "dc0a68962212bb4517c72f93ac596931d86a321f5e5d7fdb8f319e125a3760a4": 1
+    },
+    "dev-04": {
+      "4f7be7408101263e36a0c9320c76bc0753fd0dee23a250034170a293f9cc2059": 1
+    },
+    "dev-05": {
+      "0339578a26fb18274a4d916dbd862cb911d14bf4928807b3a71e4ccd2f3cd1d6": 1
+    },
+    "dev-06": {
+      "f62da23223c57f51f389b8a240ac503fcccb0e67cb5605fb2aeee65b6114c7be": 1
+    },
+    "dev-07": {
+      "5b7c1f4b41654ecc4245561978ccda4954db71a9208efc4555d30227bd227cf2": 1
+    },
+    "dev-08": {
+      "7cbbce71e9c1f2bae3837489fcc70642b6ad6e1bafd8326e263cc331b9b4cd27": 1
+    },
+    "dev-09": {
+      "15c0576394c0323f8f51a7480a51e6ac13bfafb64e02ef36e6e8204baf5ed75f": 1
+    },
+    "dev-10": {
+      "0f9694f7aca940dc239ad4b2c72a28ab918564ebefc6cc4564c38572e40ac2f9": 1
+    },
+    "dev-11": {
+      "66647bcbb6ac5b840524379321c1f2dfbe9a4f0b369f4d9a39c4f0d94efe1078": 1
+    },
+    "dev-12": {
+      "a1b2d72b0e597af2687a77c905c233c859fcba19b1a17ef0bb57b292ad12d7f7": 1
+    },
+    "dev-13": {
+      "fea8f7189d67b4f10067db9d4f877c7bb2400c13aaa3defad5199c381e7abd5f": 1
+    },
+    "dev-14": {
+      "848eab447cfbad26f61e664abb2c78a11157550541f0db36a9815eea558e31d3": 1
+    },
+    "dev-15": {
+      "9fd901d388981f599d10dc811a3c5bcc204802761dd1d672bbfb34764e4567bb": 1
+    },
+    "dev-16": {
+      "a9da3ca17b481fbdcf475dd63af6bb91f25953f01b24836516434f5904b8ec3c": 1
+    },
+    "dev-17": {
+      "764c1be36533ef102f5ed17e89354c04438fa042b3770f33edd26c9869a6a4eb": 1
+    },
+    "dev-18": {
+      "667f83fb2d6deaccddeec29eee9c8bb1cb7d8033fcee3dea44c28e18dcf3d6e2": 1
+    },
+    "dev-19": {
+      "e92645ba0e3f00b18c2b76c9bc2fe4cb4b62b1470bbc23a74091fefa5d7e5626": 1
+    },
+    "dev-20": {
+      "ba51d99d181c0b983aec75a95abcc50fcdf208422f7f7ca67e9b982bf252f428": 1
+    },
+    "dev-21": {
+      "7289d439f44635874e96227b9aeb5d42a4b6f5362d94751a15799fddab2bb4f6": 1
+    },
+    "dev-22": {
+      "9d752212b51036fb43741deaf568db176a7d8b9f17f3045d2b3f507f4870a874": 1
+    },
+    "dev-23": {
+      "0585bed86cd333c47f412b5fe5dcf6c0f92dd6e2178e4f0c4dee050d86c905e0": 1
+    },
+    "dev-24": {
+      "80051d7c045ba2355175fae6f9055e1aa475c65a44c2099b4b6c8fbebf850225": 1
+    },
+    "dev-25": {
+      "cc8cc84e2cc24ffec94296eb274e083f433d257451015e85809ea7a5d526d7bc": 1
+    },
+    "dev-26": {
+      "3ee971a86b18ab19ae4c7823902a7e8f93faa1a9738165a81384f0de68208e72": 1
+    },
+    "dev-27": {
+      "c4e811b0e50810cd074d45eac509c70baa4690fe72d30fa51969b92c40d59584": 1
+    },
+    "dev-28": {
+      "f51fe6cace0ea76d52b581a7be5361b95ae061a8edd3bcf16a6253bf4384cdd6": 1
+    },
+    "dev-29": {
+      "58af45296607a5635f347fcbbd43356392458ff2285ef1818686bb7c6027edd4": 1
+    },
+    "dev-30": {
+      "43486f66569519ee8d7b3533c22907438bd7c42a5c8e1539be8d2c7cf6e61808": 1
+    },
+    "dev-31": {
+      "9a88e9d1486dcf500d51eca6b85c2eb28fc50e8bf9585498b410f161fbf952cf": 1
+    },
+    "dev-32": {
+      "e2c5093ab80e65bbdc457642e44ec5ef6db8f5513ea280b3237b64eb47d994ac": 1
+    },
+    "dev-33": {
+      "46652513e9eb844a5084bb02c0a2ff26a78d4c7169a60bc7b4dc708504200a23": 1
+    }
+  }
+}

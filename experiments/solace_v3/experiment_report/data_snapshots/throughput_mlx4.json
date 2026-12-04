@@ -1,0 +1,22 @@
+{
+  "qwen3_1.7b_base": {
+    "tokens": 27595,
+    "seconds": 436.5,
+    "tokens_per_sec": 63.22
+  },
+  "qwen3_1.7b_sft": {
+    "tokens": 28282,
+    "seconds": 491.08,
+    "tokens_per_sec": 57.59
+  },
+  "qwen3_1.7b_rl": {
+    "tokens": 29391,
+    "seconds": 530.91,
+    "tokens_per_sec": 55.36
+  },
+  "qwen3_4b_base": {
+    "tokens": 42541,
+    "seconds": 2704.48,
+    "tokens_per_sec": 15.73
+  }
+}

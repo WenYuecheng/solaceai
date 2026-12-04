@@ -1,0 +1,16 @@
+{
+  "step": 64,
+  "case_count": 80,
+  "source_snapshot_sha256": "6028744e619ca208135b601c96cd67ac45f78e1f486ddc1d9e7b059a284773c0",
+  "adapter_config_sha256": "a75f207582790d613fe380a192d01cb33eb5e6d3b261428f7063004bd8339219",
+  "old_provenance_sha256": "396e6bc7b7b66a27849b83b15a190a07173f3203100cd7c9465c208c37dc8dd3",
+  "data_sha256": "82189c3cb424ee54a480065dee709f1a2b2b2dcfc47603524e29ac3bb8e9fc6c",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "converted_base_sha256": "12200af124e15dbc7f27ce06928280c88d5d618eee8d934f9af11327988605c6",
+  "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "temperature": 0,
+  "max_tokens": 256,
+  "quantization": "4bit",
+  "old_captures_reused": true,
+  "paid_api_calls": 0
+}

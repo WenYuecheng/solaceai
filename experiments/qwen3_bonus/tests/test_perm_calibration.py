@@ -48,6 +48,8 @@ def bound_candidate(tmp_path):
     (model/'bonus_source.json').write_text(json.dumps({**p.CANDIDATES['1.7b'],'files':{x.name:p.sha256(x) for x in model.iterdir()}}))
     identity=p.verify_model(model)
     manifest_path=Path(p.__file__).parent/'artifacts/perm-grpo-20261024/data/dataset_manifest.json'
+    if not manifest_path.is_file():
+        pytest.skip('Generate the frozen PERM dataset to verify historical calibration evidence')
     manifest=json.loads(manifest_path.read_text());pairs=json.loads((manifest_path.parent/'calibration_pairs.json').read_text())['pairs']
     raw=[];final=[]
     for r in pairs:

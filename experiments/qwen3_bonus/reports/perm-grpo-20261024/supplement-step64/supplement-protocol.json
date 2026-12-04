@@ -1,0 +1,10 @@
+{
+  "scope": "Only final step64, 80 existing frozen test cases; no new control generation or score changes.",
+  "comparison_capture_sha256": "879a1d2844a274161ecbb886ed711393115f77400d8da6db3ad689f2a474a96e",
+  "old_scores_sha256": "e982942f2372c49fcc07bf92f9d84a19d47cb9026667f55a11610542c8f262fa",
+  "recheck_cases": 16,
+  "seed": 3407,
+  "score_reuse_rule": "If final-step response exactly equals a frozen control response for the same case, use that identical-response frozen rubric for the primary score, retaining the fresh new rubric as sensitivity evidence. Otherwise use the fresh target rubric.",
+  "deployment_change": false,
+  "paid_api_calls": 0
+}

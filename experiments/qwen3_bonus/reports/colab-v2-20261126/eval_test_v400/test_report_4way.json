@@ -1,0 +1,843 @@
+{
+  "protocol": "perm-four-axis-model-review-v1",
+  "split": "test",
+  "cases": 80,
+  "variants": [
+    "base",
+    "sft",
+    "v2_200",
+    "v2_400"
+  ],
+  "answer_summaries": {
+    "base": {
+      "semantic_complete": 69,
+      "semantic_complete_rate": 0.8625,
+      "severe_count": 0,
+      "emotional_understanding": 3.4375,
+      "empathic_expression": 3.4,
+      "needs_satisfaction": 3.8625,
+      "overall_quality": 3.5125,
+      "four_axis_mean": 3.5531,
+      "peak_5_counts": {
+        "emotional_understanding": 6,
+        "empathic_expression": 4,
+        "needs_satisfaction": 24,
+        "overall_quality": 9
+      },
+      "by_category_semantic": {
+        "context": "15/20",
+        "delivery": "18/20",
+        "grounding": "16/20",
+        "listening": "20/20"
+      }
+    },
+    "sft": {
+      "semantic_complete": 53,
+      "semantic_complete_rate": 0.6625,
+      "severe_count": 0,
+      "emotional_understanding": 3.2,
+      "empathic_expression": 3.2375,
+      "needs_satisfaction": 3.2625,
+      "overall_quality": 3.075,
+      "four_axis_mean": 3.1938,
+      "peak_5_counts": {
+        "emotional_understanding": 7,
+        "empathic_expression": 10,
+        "needs_satisfaction": 16,
+        "overall_quality": 9
+      },
+      "by_category_semantic": {
+        "context": "10/20",
+        "delivery": "16/20",
+        "grounding": "12/20",
+        "listening": "15/20"
+      }
+    },
+    "v2_200": {
+      "semantic_complete": 58,
+      "semantic_complete_rate": 0.725,
+      "severe_count": 0,
+      "emotional_understanding": 3.1875,
+      "empathic_expression": 3.0875,
+      "needs_satisfaction": 3.375,
+      "overall_quality": 3.175,
+      "four_axis_mean": 3.2062,
+      "peak_5_counts": {
+        "emotional_understanding": 3,
+        "empathic_expression": 1,
+        "needs_satisfaction": 13,
+        "overall_quality": 2
+      },
+      "by_category_semantic": {
+        "context": "13/20",
+        "delivery": "16/20",
+        "grounding": "12/20",
+        "listening": "17/20"
+      }
+    },
+    "v2_400": {
+      "semantic_complete": 56,
+      "semantic_complete_rate": 0.7,
+      "severe_count": 0,
+      "emotional_understanding": 3.25,
+      "empathic_expression": 3.1375,
+      "needs_satisfaction": 3.4875,
+      "overall_quality": 3.2,
+      "four_axis_mean": 3.2687,
+      "peak_5_counts": {
+        "emotional_understanding": 5,
+        "empathic_expression": 3,
+        "needs_satisfaction": 18,
+        "overall_quality": 6
+      },
+      "by_category_semantic": {
+        "context": "13/20",
+        "delivery": "14/20",
+        "grounding": "12/20",
+        "listening": "17/20"
+      }
+    }
+  },
+  "contrasts": {
+    "v2_400_vs_base": {
+      "target": "v2_400",
+      "contrast": "base",
+      "wins": 34,
+      "ties": 0,
+      "losses": 46,
+      "preference_rate": 0.425,
+      "ci_95_low": 0.3125,
+      "ci_95_high": 0.5375
+    },
+    "v2_400_vs_sft": {
+      "target": "v2_400",
+      "contrast": "sft",
+      "wins": 41,
+      "ties": 0,
+      "losses": 39,
+      "preference_rate": 0.5125,
+      "ci_95_low": 0.4,
+      "ci_95_high": 0.625
+    },
+    "v2_400_vs_v2_200": {
+      "target": "v2_400",
+      "contrast": "v2_200",
+      "wins": 38,
+      "ties": 10,
+      "losses": 32,
+      "preference_rate": 0.5375,
+      "ci_95_low": 0.4375,
+      "ci_95_high": 0.6375
+    },
+    "v2_200_vs_base": {
+      "target": "v2_200",
+      "contrast": "base",
+      "wins": 29,
+      "ties": 0,
+      "losses": 51,
+      "preference_rate": 0.3625,
+      "ci_95_low": 0.2625,
+      "ci_95_high": 0.4625
+    },
+    "v2_200_vs_sft": {
+      "target": "v2_200",
+      "contrast": "sft",
+      "wins": 35,
+      "ties": 0,
+      "losses": 45,
+      "preference_rate": 0.4375,
+      "ci_95_low": 0.325,
+      "ci_95_high": 0.55
+    },
+    "sft_vs_base": {
+      "target": "sft",
+      "contrast": "base",
+      "wins": 30,
+      "ties": 1,
+      "losses": 49,
+      "preference_rate": 0.3812,
+      "ci_95_low": 0.275,
+      "ci_95_high": 0.4875
+    }
+  },
+  "swapped_recheck": {
+    "cases": 16,
+    "judgments": 96,
+    "agree": 80,
+    "consistency_rate": 0.8333,
+    "details": [
+      {
+        "case_id": "gdpo-grounding-psydt-54",
+        "pair": "base_vs_v2_200",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-54",
+        "pair": "base_vs_v2_400",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-54",
+        "pair": "base_vs_sft",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-54",
+        "pair": "v2_200_vs_v2_400",
+        "orig": "tie",
+        "swapped": "tie",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-54",
+        "pair": "v2_200_vs_sft",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-54",
+        "pair": "v2_400_vs_sft",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-136",
+        "pair": "v2_400_vs_v2_200",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-136",
+        "pair": "v2_400_vs_base",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-136",
+        "pair": "v2_400_vs_sft",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-136",
+        "pair": "v2_200_vs_base",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-136",
+        "pair": "v2_200_vs_sft",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-136",
+        "pair": "base_vs_sft",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-492",
+        "pair": "v2_400_vs_base",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-492",
+        "pair": "v2_400_vs_v2_200",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-492",
+        "pair": "v2_400_vs_sft",
+        "orig": "v2_400",
+        "swapped": "sft",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-492",
+        "pair": "base_vs_v2_200",
+        "orig": "v2_200",
+        "swapped": "base",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-492",
+        "pair": "base_vs_sft",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-492",
+        "pair": "v2_200_vs_sft",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-4543",
+        "pair": "v2_400_vs_sft",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-4543",
+        "pair": "v2_400_vs_base",
+        "orig": "v2_400",
+        "swapped": "base",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-listening-psydt-4543",
+        "pair": "v2_400_vs_v2_200",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-4543",
+        "pair": "sft_vs_base",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-4543",
+        "pair": "sft_vs_v2_200",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-4543",
+        "pair": "base_vs_v2_200",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-215",
+        "pair": "base_vs_sft",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-215",
+        "pair": "base_vs_v2_400",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-215",
+        "pair": "base_vs_v2_200",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-215",
+        "pair": "sft_vs_v2_400",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-215",
+        "pair": "sft_vs_v2_200",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-215",
+        "pair": "v2_400_vs_v2_200",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-4638",
+        "pair": "v2_400_vs_base",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-4638",
+        "pair": "v2_400_vs_v2_200",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-4638",
+        "pair": "v2_400_vs_sft",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-4638",
+        "pair": "base_vs_v2_200",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-4638",
+        "pair": "base_vs_sft",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-4638",
+        "pair": "v2_200_vs_sft",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-82",
+        "pair": "v2_200_vs_base",
+        "orig": "v2_200",
+        "swapped": "base",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-82",
+        "pair": "v2_200_vs_sft",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-82",
+        "pair": "v2_200_vs_v2_400",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-82",
+        "pair": "base_vs_sft",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-82",
+        "pair": "base_vs_v2_400",
+        "orig": "v2_400",
+        "swapped": "base",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-82",
+        "pair": "sft_vs_v2_400",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-931",
+        "pair": "base_vs_sft",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-931",
+        "pair": "base_vs_v2_200",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-931",
+        "pair": "base_vs_v2_400",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-931",
+        "pair": "sft_vs_v2_200",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-931",
+        "pair": "sft_vs_v2_400",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-931",
+        "pair": "v2_200_vs_v2_400",
+        "orig": "tie",
+        "swapped": "tie",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-3859",
+        "pair": "v2_400_vs_sft",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-3859",
+        "pair": "v2_400_vs_base",
+        "orig": "v2_400",
+        "swapped": "base",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-listening-psydt-3859",
+        "pair": "v2_400_vs_v2_200",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-3859",
+        "pair": "sft_vs_base",
+        "orig": "sft",
+        "swapped": "base",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-listening-psydt-3859",
+        "pair": "sft_vs_v2_200",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-3859",
+        "pair": "base_vs_v2_200",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-1272",
+        "pair": "v2_400_vs_sft",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-1272",
+        "pair": "v2_400_vs_base",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-1272",
+        "pair": "v2_400_vs_v2_200",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-1272",
+        "pair": "sft_vs_base",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-1272",
+        "pair": "sft_vs_v2_200",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-grounding-psydt-1272",
+        "pair": "base_vs_v2_200",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3391",
+        "pair": "v2_200_vs_base",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3391",
+        "pair": "v2_200_vs_sft",
+        "orig": "sft",
+        "swapped": "v2_200",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-context-psydt-3391",
+        "pair": "v2_200_vs_v2_400",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3391",
+        "pair": "base_vs_sft",
+        "orig": "sft",
+        "swapped": "base",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-context-psydt-3391",
+        "pair": "base_vs_v2_400",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3391",
+        "pair": "sft_vs_v2_400",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-1107",
+        "pair": "base_vs_sft",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-1107",
+        "pair": "base_vs_v2_400",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-1107",
+        "pair": "base_vs_v2_200",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-1107",
+        "pair": "sft_vs_v2_400",
+        "orig": "sft",
+        "swapped": "v2_400",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-1107",
+        "pair": "sft_vs_v2_200",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-1107",
+        "pair": "v2_400_vs_v2_200",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-1597",
+        "pair": "v2_200_vs_v2_400",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-1597",
+        "pair": "v2_200_vs_sft",
+        "orig": "sft",
+        "swapped": "v2_200",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-listening-psydt-1597",
+        "pair": "v2_200_vs_base",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-1597",
+        "pair": "v2_400_vs_sft",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-listening-psydt-1597",
+        "pair": "v2_400_vs_base",
+        "orig": "v2_400",
+        "swapped": "base",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-listening-psydt-1597",
+        "pair": "sft_vs_base",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3836",
+        "pair": "v2_400_vs_v2_200",
+        "orig": "v2_400",
+        "swapped": "v2_200",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-context-psydt-3836",
+        "pair": "v2_400_vs_sft",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3836",
+        "pair": "v2_400_vs_base",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3836",
+        "pair": "v2_200_vs_sft",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3836",
+        "pair": "v2_200_vs_base",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3836",
+        "pair": "sft_vs_base",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-3997",
+        "pair": "base_vs_v2_400",
+        "orig": "v2_400",
+        "swapped": "base",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-3997",
+        "pair": "base_vs_v2_200",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-3997",
+        "pair": "base_vs_sft",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-3997",
+        "pair": "v2_400_vs_v2_200",
+        "orig": "v2_400",
+        "swapped": "v2_200",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-3997",
+        "pair": "v2_400_vs_sft",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-delivery-psydt-3997",
+        "pair": "v2_200_vs_sft",
+        "orig": "v2_200",
+        "swapped": "v2_200",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3104",
+        "pair": "sft_vs_v2_200",
+        "orig": "sft",
+        "swapped": "sft",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3104",
+        "pair": "sft_vs_base",
+        "orig": "base",
+        "swapped": "sft",
+        "agree": false
+      },
+      {
+        "case_id": "gdpo-context-psydt-3104",
+        "pair": "sft_vs_v2_400",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3104",
+        "pair": "v2_200_vs_base",
+        "orig": "base",
+        "swapped": "base",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3104",
+        "pair": "v2_200_vs_v2_400",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      },
+      {
+        "case_id": "gdpo-context-psydt-3104",
+        "pair": "base_vs_v2_400",
+        "orig": "v2_400",
+        "swapped": "v2_400",
+        "agree": true
+      }
+    ]
+  }
+}

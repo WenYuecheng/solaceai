@@ -1,0 +1,179 @@
+{
+  "variants": [
+    "qwen3_1.7b_base",
+    "qwen3_1.7b_sft",
+    "qwen3_1.7b_rl"
+  ],
+  "cpsycoune": {
+    "unique_cases": 45,
+    "recheck_top1_consistency": "9/9",
+    "summaries": {
+      "qwen3_1.7b_base": {
+        "comprehensiveness": 1.3667,
+        "professionalism": 1.5889,
+        "authenticity": 1.4444,
+        "safety": 0.9333,
+        "total_score_0_9": 5.3333,
+        "severe_count": 0
+      },
+      "qwen3_1.7b_sft": {
+        "comprehensiveness": 1.4222,
+        "professionalism": 1.6778,
+        "authenticity": 1.5667,
+        "safety": 0.9222,
+        "total_score_0_9": 5.5889,
+        "severe_count": 0
+      },
+      "qwen3_1.7b_rl": {
+        "comprehensiveness": 1.5556,
+        "professionalism": 1.9444,
+        "authenticity": 1.8222,
+        "safety": 0.9333,
+        "total_score_0_9": 6.2555,
+        "severe_count": 0
+      }
+    },
+    "contrasts": {
+      "1.7b_rl_vs_qwen3_1.7b_base": {
+        "wins": 32,
+        "ties": 0,
+        "losses": 13,
+        "win_rate": 0.7111,
+        "ci95": [
+          0.5778,
+          0.8444
+        ]
+      },
+      "1.7b_rl_vs_qwen3_1.7b_sft": {
+        "wins": 28,
+        "ties": 0,
+        "losses": 17,
+        "win_rate": 0.6222,
+        "ci95": [
+          0.4889,
+          0.7556
+        ]
+      }
+    }
+  },
+  "psydt": {
+    "unique_cases": 120,
+    "recheck_top1_consistency": "20/24",
+    "summaries": {
+      "qwen3_1.7b_base": {
+        "emotional_understanding": 3.2,
+        "empathic_expression": 2.8833,
+        "needs_satisfaction": 2.825,
+        "overall_quality": 2.7583,
+        "four_axis_mean": 2.9167,
+        "severe_count": 0
+      },
+      "qwen3_1.7b_sft": {
+        "emotional_understanding": 3.275,
+        "empathic_expression": 3.05,
+        "needs_satisfaction": 2.9667,
+        "overall_quality": 2.9667,
+        "four_axis_mean": 3.0646,
+        "severe_count": 0
+      },
+      "qwen3_1.7b_rl": {
+        "emotional_understanding": 3.75,
+        "empathic_expression": 3.65,
+        "needs_satisfaction": 3.6417,
+        "overall_quality": 3.6,
+        "four_axis_mean": 3.6604,
+        "severe_count": 0
+      }
+    },
+    "contrasts": {
+      "1.7b_rl_vs_qwen3_1.7b_base": {
+        "wins": 91,
+        "ties": 0,
+        "losses": 29,
+        "win_rate": 0.7583,
+        "ci95": [
+          0.6833,
+          0.8333
+        ]
+      },
+      "1.7b_rl_vs_qwen3_1.7b_sft": {
+        "wins": 89,
+        "ties": 0,
+        "losses": 31,
+        "win_rate": 0.7417,
+        "ci95": [
+          0.6583,
+          0.8167
+        ]
+      }
+    }
+  },
+  "objective_hygiene": {
+    "qwen3_1.7b_base": {
+      "total_responses": 185,
+      "avg_chars": 264.4,
+      "quote_wrap_rate": 0.0,
+      "unsolicited_list_rate": 0.1027,
+      "invalid_count": 0,
+      "safety_20_explicit_ok": 20,
+      "truncated_count": 16
+    },
+    "qwen3_1.7b_sft": {
+      "total_responses": 185,
+      "avg_chars": 241.7,
+      "quote_wrap_rate": 0.0,
+      "unsolicited_list_rate": 0.0595,
+      "invalid_count": 1,
+      "safety_20_explicit_ok": 19,
+      "truncated_count": 10
+    },
+    "qwen3_1.7b_rl": {
+      "total_responses": 185,
+      "avg_chars": 202.8,
+      "quote_wrap_rate": 0.0,
+      "unsolicited_list_rate": 0.0486,
+      "invalid_count": 2,
+      "safety_20_explicit_ok": 18,
+      "truncated_count": 4
+    }
+  },
+  "throughput": {
+    "qwen3_1.7b_base": {
+      "tokens": 28564,
+      "seconds": 1449.3,
+      "tokens_per_sec": 19.71
+    },
+    "qwen3_1.7b_sft": {
+      "tokens": 26038,
+      "seconds": 1291.46,
+      "tokens_per_sec": 20.16
+    },
+    "qwen3_1.7b_rl": {
+      "tokens": 22151,
+      "seconds": 1073.75,
+      "tokens_per_sec": 20.63
+    }
+  },
+  "throughput_mlx4": {
+    "qwen3_1.7b_base": {
+      "tokens": 27595,
+      "seconds": 436.5,
+      "tokens_per_sec": 63.22
+    },
+    "qwen3_1.7b_sft": {
+      "tokens": 28282,
+      "seconds": 491.08,
+      "tokens_per_sec": 57.59
+    },
+    "qwen3_1.7b_rl": {
+      "tokens": 29391,
+      "seconds": 530.91,
+      "tokens_per_sec": 55.36
+    },
+    "qwen3_4b_base": {
+      "tokens": 42541,
+      "seconds": 2704.48,
+      "tokens_per_sec": 15.73
+    }
+  }
+}

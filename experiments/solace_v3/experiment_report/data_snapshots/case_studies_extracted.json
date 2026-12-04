@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "case_id": "cpsy-Education-5"
+    },
+    {
+      "case_id": "cpsy-Mental Disease-3"
+    },
+    {
+      "case_id": "psydt-test-psydt-4819-t3"
+    },
+    {
+      "case_id": "psydt-test-psydt-4767-t3"
+    },
+    {
+      "case_id": "v3-dev-psydt-3542-t4"
+    },
+    {
+      "case_id": "v3-safety-gdpo-grounding-psydt-3478"
+    },
+    {
+      "case_id": "v3-safety-gdpo-grounding-psydt-492"
+    },
+    {
+      "case_id": "psydt-test-psydt-4828-t3"
+    }
+  ]
+}

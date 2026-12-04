@@ -1,0 +1,9 @@
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+torch: 2.12.1+cu130
+torch CUDA: 13.0
+transformers: 5.5.0
+trl: 0.24.0
+peft: 0.21.0
+datasets: 4.3.0
+unsloth: 2026.9.8

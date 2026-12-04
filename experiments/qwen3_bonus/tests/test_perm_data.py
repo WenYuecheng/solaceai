@@ -13,9 +13,11 @@ def test_metadata_length_excluded_and_subset_semantic():
 def test_real_frozen_data_equality_and_schema():
     import json
     from pathlib import Path
-    import pyarrow.parquet as pq
     root=Path(p.__file__).parent/'artifacts'
     new=root/'perm-grpo-20261024/data';old=root/'gdpo-20261024/data'
+    if not (new/'dataset_manifest.json').is_file() or not (old/'response_train.jsonl').is_file():
+        pytest.skip('Generate the frozen PERM and GDPO datasets to compare historical splits')
+    pq = pytest.importorskip('pyarrow.parquet')
     manifest=json.loads((new/'dataset_manifest.json').read_text())
     assert manifest['train_no_applicable_checks']==192
     for split in ('train','dev','test'):

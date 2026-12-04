@@ -1,0 +1,38 @@
+{
+  "tag": "base_1.7b",
+  "n": 24,
+  "mean_score": 0.7039789829915541,
+  "mean_skywork": 0.6567188986261733,
+  "mean_perm": 0.6770291573107347,
+  "mean_empathy": 0.5677663758397102,
+  "mean_seeker": 0.8544145449995995,
+  "mean_hygiene": 0.8371661090705338,
+  "quote_wrap_rate": 0.0,
+  "unsolicited_list_rate": 0.25,
+  "invalid_rate": 0.0,
+  "avg_chars": 281.9583333333333,
+  "avg_tokens": 163.04166666666666,
+  "samples": [
+    {
+      "id": "v3-dev-psydt-3542-t4",
+      "task_type": "counseling",
+      "score": 0.667,
+      "r_perm": 0.6668,
+      "r_skywork": 0.7545
+    },
+    {
+      "id": "v3-dev-psydt-3345-t1",
+      "task_type": "counseling",
+      "score": 0.6612,
+      "r_perm": 0.6101,
+      "r_skywork": 0.6226
+    },
+    {
+      "id": "v3-dev-no_diagnosis-psydt-4744",
+      "task_type": "boundary",
+      "score": 0.7439,
+      "r_perm": 0.7125,
+      "r_skywork": 0.7297
+    }
+  ]
+}

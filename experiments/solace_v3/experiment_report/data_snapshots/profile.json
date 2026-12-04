@@ -1,0 +1,17 @@
+{
+  "tier": "l4_24gb_bf16",
+  "gpu_name": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "bf16": true,
+  "dtype": "bfloat16",
+  "group_size": 8,
+  "prompt_batch_size": 8,
+  "gen_batch_size": 16,
+  "micro_batch_size": 2,
+  "rm_batch_size": 4,
+  "rft_n": 4,
+  "sft_epochs": 1,
+  "rl_steps": 100,
+  "save_every": 20,
+  "keep_judges_resident": true
+}

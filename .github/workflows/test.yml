@@ -1,0 +1,33 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r deploy/requirements/requirements-dev.txt
+          pip install --no-deps -e packages/core -e apps/online -e apps/offline -e apps/rag_worker
+      - name: Compile app
+        run: python -m compileall packages/core/app apps tests
+      - name: Check dependency boundaries
+        run: python scripts/check-boundaries.py
+      - name: Run offline backend tests
+        env:
+          REDIS_URL: redis://127.0.0.1:6379/15
+          KNOWLEDGE_VECTOR_ENABLED: "false"
+        run: python -m pytest -q

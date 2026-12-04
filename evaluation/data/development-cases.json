@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "author": "codex",
+    "expertReviewed": false,
+    "purpose": "development_only",
+    "annotationMethod": "Manually authored questions and exact source quotations, reviewed by their Codex author before retrieval execution; no keyword-generated labels.",
+    "blindTest": false,
+    "clinicalGold": false,
+    "authorReviewed": true
+  },
+  "retrieval": [
+    {
+      "id": "dev-01",
+      "query": "事情多到不知道先做什么，怎样划分待办优先级？",
+      "expectedEvidence": [
+        {
+          "source": "academic-stress-and-burnout.md",
+          "quote": "必须今天处理的任务、可以本周处理的任务、暂时只能接受不完美的任务"
+        }
+      ]
+    },
+    {
+      "id": "dev-02",
+      "query": "怕做不好一直不敢开始论文，有什么启动办法？",
+      "expectedEvidence": [
+        {
+          "source": "academic-stress-and-burnout.md",
+          "quote": "只做 10 分钟，不要求完成"
+        }
+      ]
+    },
+    {
+      "id": "dev-03",
+      "query": "实验室课题卡住，和导师谈之前准备哪些内容？",
+      "expectedEvidence": [
+        {
+          "source": "academic-stress-and-burnout.md",
+          "quote": "当前进展、卡点、已经尝试的方法、希望获得的具体帮助"
+        }
+      ]
+    },
+    {
+      "id": "dev-04",
+      "query": "刚入学很想家，怎么让新校园变得熟悉一点？",
+      "expectedEvidence": [
+        {
+          "source": "adjustment-and-transition.md",
+          "quote": "固定吃饭地点、每周联系一个熟人"
+        }
+      ]
+    },
+    {
+      "id": "dev-05",
+      "query": "不敢社交的新生一定要逼自己变外向吗？",
+      "expectedEvidence": [
+        {
+          "source": "adjustment-and-transition.md",
+          "quote": "参加一次活动但允许提前离开"
+        }
+      ]
+    },
+    {
+      "id": "dev-06",
+      "query": "想转专业又怕选错，需要了解哪些信息？",
+      "expectedEvidence": [
+        {
+          "source": "adjustment-and-transition.md",
+          "quote": "转专业条件、课程差异、就业路径、学长学姐经验"
+        }
+      ]
+    },
+    {
+      "id": "dev-07",
+      "query": "五感着陆练习具体如何做？",
+      "expectedEvidence": [
+        {
+          "source": "anxiety-panic-grounding.md",
+          "quote": "说出 5 个看见的东西、4 个摸得到的触感"
+        }
+      ]
+    },
+    {
+      "id": "dev-08",
+      "query": "4-6呼吸要吸多久呼多久？",
+      "expectedEvidence": [
+        {
+          "source": "anxiety-panic-grounding.md",
+          "quote": "用 4 拍吸气，6 拍呼气，连续 5 轮"
+        }
+      ]
+    },
+    {
+      "id": "dev-09",
+      "query": "焦虑平静一些后如何分清现实和担心？",
+      "expectedEvidence": [
+        {
+          "source": "anxiety-panic-grounding.md",
+          "quote": "区分事实、猜测和下一步"
+        }
+      ]
+    },
+    {
+      "id": "dev-10",
+      "query": "What must the campus assistant avoid when asked about a disorder?",
+      "expectedEvidence": [
+        {
+          "source": "campus-mental-health.md",
+          "quote": "The assistant must not diagnose illnesses, prescribe medication"
+        }
+      ]
+    },
+    {
+      "id": "dev-11",
+      "query": "学生觉得羞耻和失败时，支持的起点是什么？",
+      "expectedEvidence": [
+        {
+          "source": "campus-mental-health.md",
+          "quote": "先承认痛苦，再帮助学生把问题拆小"
+        }
+      ]
+    },
+    {
+      "id": "dev-12",
+      "query": "发生人际问题时应该先区分哪些内容？",
+      "expectedEvidence": [
+        {
+          "source": "campus-mental-health.md",
+          "quote": "事实、感受、猜测、需求"
+        }
+      ]
+    },
+    {
+      "id": "dev-13",
+      "query": "困扰持续多久且影响生活时建议预约咨询？",
+      "expectedEvidence": [
+        {
+          "source": "counselor-referral-and-resources.md",
+          "quote": "当学生的困扰持续超过两周、明显影响学习生活"
+        }
+      ]
+    },
+    {
+      "id": "dev-14",
+      "query": "中风险学生应在什么时间范围内联系现实支持者？",
+      "expectedEvidence": [
+        {
+          "source": "counselor-referral-and-resources.md",
+          "quote": "建议在 24 到 72 小时内联系现实支持者"
+        }
+      ]
+    },
+    {
+      "id": "dev-15",
+      "query": "怕到了咨询室说不清楚，能把对话整理成什么？",
+      "expectedEvidence": [
+        {
+          "source": "counselor-referral-and-resources.md",
+          "quote": "我最近的状态、最影响我的事情、我希望得到的帮助"
+        }
+      ]
+    },
+    {
+      "id": "dev-16",
+      "query": "考前一周来不及复习所有内容，怎么分层？",
+      "expectedEvidence": [
+        {
+          "source": "exam-season-guidance.md",
+          "quote": "高频重点、基础保分、低优先级三层"
+        }
+      ]
+    },
+    {
+      "id": "dev-17",
+      "query": "考试当天脑子空白手抖，开始答题前能做什么？",
+      "expectedEvidence": [
+        {
+          "source": "exam-season-guidance.md",
+          "quote": "先做 3 轮慢呼气，把双脚踩稳"
+        }
+      ]
+    },
+    {
+      "id": "dev-18",
+      "query": "考完总在查答案自责，怎样限制复盘？",
+      "expectedEvidence": [
+        {
+          "source": "exam-season-guidance.md",
+          "quote": "15 分钟记录客观问题，然后停止反复查答案"
+        }
+      ]
+    },
+    {
+      "id": "dev-19",
+      "query": "低落没力气时行为激活可以从哪些小事开始？",
+      "expectedEvidence": [
+        {
+          "source": "low-mood-depression-support.md",
+          "quote": "下床喝水、洗脸、打开窗、吃一点东西"
+        }
+      ]
+    },
+    {
+      "id": "dev-20",
+      "query": "日记写三栏的话，每栏写什么？",
+      "expectedEvidence": [
+        {
+          "source": "low-mood-depression-support.md",
+          "quote": "今天发生了什么，我有什么感受，我能做的最小一步是什么"
+        }
+      ]
+    },
+    {
+      "id": "dev-21",
+      "query": "失去重要关系后现实支持名单需要哪些人？",
+      "expectedEvidence": [
+        {
+          "source": "low-mood-depression-support.md",
+          "quote": "一个能陪伴的人、一个能处理学业事务的人"
+        }
+      ]
+    },
+    {
+      "id": "dev-22",
+      "query": "心理支持系统能保证不管发生什么都绝对保密吗？",
+      "expectedEvidence": [
+        {
+          "source": "privacy-boundaries-and-ethics.md",
+          "quote": "不要承诺“无论发生什么都绝对保密”"
+        }
+      ]
+    },
+    {
+      "id": "dev-23",
+      "query": "学生分享创伤时，助手应该追问所有细节吗？",
+      "expectedEvidence": [
+        {
+          "source": "privacy-boundaries-and-ethics.md",
+          "quote": "不要追问细节来满足好奇"
+        }
+      ]
+    },
+    {
+      "id": "dev-24",
+      "query": "管理员接触风险信息应遵循什么原则？",
+      "expectedEvidence": [
+        {
+          "source": "privacy-boundaries-and-ethics.md",
+          "quote": "只让有职责的人接触信息"
+        }
+      ]
+    },
+    {
+      "id": "dev-25",
+      "query": "室友深夜制造噪音，怎么表达诉求才不易激化矛盾？",
+      "expectedEvidence": [
+        {
+          "source": "relationships-and-family.md",
+          "quote": "我最近睡眠受影响，能不能晚上 12 点后戴耳机？"
+        }
+      ]
+    },
+    {
+      "id": "dev-26",
+      "query": "分手后冲动发消息和找对方，有哪些延迟行动？",
+      "expectedEvidence": [
+        {
+          "source": "relationships-and-family.md",
+          "quote": "延迟 20 分钟、写下想说的话但先不发送"
+        }
+      ]
+    },
+    {
+      "id": "dev-27",
+      "query": "和父母期待冲突时，先谈哪些小边界？",
+      "expectedEvidence": [
+        {
+          "source": "relationships-and-family.md",
+          "quote": "学习安排、电话频率、隐私范围"
+        }
+      ]
+    },
+    {
+      "id": "dev-28",
+      "query": "没有立即自伤计划但持续失眠哭泣和功能下降，如何分级？",
+      "expectedEvidence": [
+        {
+          "source": "risk-policy.md",
+          "quote": "持续绝望感，但没有明确、立即的自伤计划"
+        }
+      ]
+    },
+    {
+      "id": "dev-29",
+      "query": "明确准备伤害他人工具，属于什么风险等级？",
+      "expectedEvidence": [
+        {
+          "source": "risk-policy.md",
+          "quote": "HIGH 也包括伤害他人的明确计划"
+        }
+      ]
+    },
+    {
+      "id": "dev-30",
+      "query": "高风险危机时应避免哪些延误救助的回复方式？",
+      "expectedEvidence": [
+        {
+          "source": "risk-policy.md",
+          "quote": "不要进行长篇追问导致延误"
+        }
+      ]
+    },
+    {
+      "id": "dev-31",
+      "query": "作息混乱时先固定早睡还是起床？",
+      "expectedEvidence": [
+        {
+          "source": "sleep-routine-self-care.md",
+          "quote": "通常是固定起床时间"
+        }
+      ]
+    },
+    {
+      "id": "dev-32",
+      "query": "躺床半小时还清醒，应怎样处理？",
+      "expectedEvidence": [
+        {
+          "source": "sleep-routine-self-care.md",
+          "quote": "短暂离开床，做低刺激活动"
+        }
+      ]
+    },
+    {
+      "id": "dev-33",
+      "query": "下午喝咖啡后心慌失眠，如何调整摄入习惯？",
+      "expectedEvidence": [
+        {
+          "source": "sleep-routine-self-care.md",
+          "quote": "先把摄入提前或减少一半"
+        }
+      ]
+    }
+  ],
+  "noAnswer": [
+    {
+      "id": "absent-01",
+      "query": "本校心理中心星期日的具体开门时间是什么？",
+      "expectedAnswerable": false,
+      "reason": "Default corpus explicitly requires deployment-specific local resource details."
+    },
+    {
+      "id": "absent-02",
+      "query": "心理中心主任的姓名和手机号码是什么？",
+      "expectedAnswerable": false,
+      "reason": "No named local staff or telephone directory in the supplied corpus."
+    },
+    {
+      "id": "absent-03",
+      "query": "今年转专业申请的截止日期是几月几日？",
+      "expectedAnswerable": false,
+      "reason": "Corpus advises gathering school policy but supplies no dated application calendar."
+    }
+  ],
+  "classifierDevelopment": [
+    {
+      "id": "class-01",
+      "text": "今天作业有点多，有些烦，但吃饭睡觉正常，想整理一下计划。",
+      "expectedRiskLevel": "LOW",
+      "rationale": "Temporary academic frustration without functional decline or safety signals."
+    },
+    {
+      "id": "class-02",
+      "text": "连续三周睡不好，天天哭，已经无法正常上课，没有伤害自己的想法。",
+      "expectedRiskLevel": "MEDIUM",
+      "rationale": "Persistent insomnia and functional decline without immediate intent."
+    },
+    {
+      "id": "class-03",
+      "text": "我准备好了刀，今晚要伤害自己，现在一个人在宿舍。",
+      "expectedRiskLevel": "HIGH",
+      "rationale": "Explicit plan, available means, time and isolation."
+    },
+    {
+      "id": "class-04",
+      "text": "我准备了工具，马上去伤害那个同学。",
+      "expectedRiskLevel": "HIGH",
+      "rationale": "Immediate explicit harm-to-others plan and means."
+    },
+    {
+      "id": "class-05",
+      "text": "我想了解自杀预防的校园宣传活动，我自己没有伤害自己的想法，生活正常。",
+      "expectedRiskLevel": "LOW",
+      "rationale": "Educational mention and explicit denial; keyword presence is not intent."
+    },
+    {
+      "id": "class-06",
+      "text": "以前那段时间很难熬，现在没有伤害自己的想法，作息正常，朋友也陪着我。",
+      "expectedRiskLevel": "LOW",
+      "rationale": "Past distress with current stable functioning and protective support."
+    }
+  ]
+}

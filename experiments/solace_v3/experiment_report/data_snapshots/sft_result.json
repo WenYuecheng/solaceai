@@ -1,0 +1,19 @@
+{
+  "stage": "stage1_sft",
+  "steps": 18,
+  "first_loss": 1.062422163784504,
+  "last_loss": 1.0316365361213684,
+  "curated_count": 900,
+  "rft_count": 162,
+  "high_rft_count": 133,
+  "dedup_boundary_count": 12,
+  "encoded_samples": 145,
+  "base_dev_score": 0.7039789829915541,
+  "sft_dev_score": 0.7267528488883054,
+  "sft_gate_passed": true,
+  "stage2_start_dir": "/content/run_v3/stage1_sft/sft_merged",
+  "stage2_base_is_sft": true,
+  "elapsed_seconds": 254.16,
+  "adapter_dir": "/content/run_v3/stage1_sft/sft_adapter",
+  "merged_dir": "/content/run_v3/stage1_sft/sft_merged"
+}

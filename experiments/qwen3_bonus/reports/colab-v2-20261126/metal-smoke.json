@@ -1,0 +1,57 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "apple_silicon": true,
+  "packages": {
+    "vllm": "0.32.0+cpu",
+    "vllm-metal": "0.32.0",
+    "mlx": "0.32.2",
+    "mlx-lm": "0.32.0"
+  },
+  "artifacts_valid": true,
+  "artifact_error_type": null,
+  "ready_for_live_probe": true,
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "models": [
+    "solace-emotion",
+    "solace-response"
+  ],
+  "genuine_inference": true,
+  "release_gate_passed": false,
+  "live": {
+    "genuine_inference": true,
+    "smoke_passed": true,
+    "release_gate_passed": false,
+    "requests": [
+      {
+        "model": "solace-emotion",
+        "seconds": 0.401,
+        "content": "焦虑",
+        "valid_format": true,
+        "usage": {
+          "prompt_tokens": 30,
+          "total_tokens": 32,
+          "completion_tokens": 2,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        }
+      },
+      {
+        "model": "solace-response",
+        "seconds": 12.052,
+        "content": "当然可以！别担心，紧张是正常的，很多同学在考试前都会有这种感觉。能和你一起整理，就是想让你更轻松、更自信地面对考试。\n\n我们可以一步一步来，先从你最担心的科目或内容开始，或者你更想先解决哪一部分？比如：\n\n- 你希望我帮你梳理知识点？\n- 你想要做一份复习清单或重点笔记？\n- 你担心哪些题型（选择题、大题、阅读理解等）？\n- 你有没有特别容易出错的地方？\n\n告诉我你目前的科目、复习进度，或者你最担心的考试内容，我来陪你一步步理清楚，把重点、难点、易错点都整理出来，还能帮你制定一个轻松、高效的复习节奏。\n\n你不需要一次性搞定所有，我们慢慢来，稳稳地走，明天你一定可以做到很棒！💪📚\n\n现在，你最想先从哪部分开始呢？😊",
+        "valid_format": true,
+        "usage": {
+          "prompt_tokens": 22,
+          "total_tokens": 220,
+          "completion_tokens": 198,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        }
+      }
+    ],
+    "error_type": null,
+    "startup_seconds": 43.087
+  }
+}

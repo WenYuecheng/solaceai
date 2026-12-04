@@ -1,0 +1,17 @@
+{
+  "policy": {
+    "repo_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dir": "/content/models_v3/policy"
+  },
+  "skywork8b": {
+    "repo_id": "Skywork/Skywork-Reward-V2-Qwen3-8B",
+    "revision": "6f19fdefb933293d4898bdb59a96f7223d998659",
+    "dir": "/content/models_v3/skywork8b"
+  },
+  "judge8b": {
+    "repo_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dir": "/content/models_v3/judge8b"
+  }
+}

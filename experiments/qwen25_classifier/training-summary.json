@@ -1,0 +1,39 @@
+{
+  "base_model": "Qwen2.5-7B-Instruct",
+  "method": "4-bit QLoRA",
+  "dataset_records": 2400,
+  "labels": {
+    "正常": 600,
+    "焦虑": 600,
+    "低落": 600,
+    "高风险": 600
+  },
+  "train_records": 2160,
+  "validation_records": 240,
+  "split": "random 90/10, seed 3407",
+  "epochs": 3.0,
+  "steps": 810,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "trainable_parameters": 20185088,
+  "learning_rate": 0.0002,
+  "max_sequence_length": 256,
+  "effective_batch_size": 8,
+  "runtime_seconds": 2349.4318,
+  "final_validation_loss": 1.2099742434656946e-06,
+  "adapter_inference_example": "焦虑",
+  "local_smoke_samples": 4,
+  "local_smoke_matches": 4,
+  "independent_lora_accuracy_verified": false,
+  "cloud_400_case_metrics_are_lora_metrics": false,
+  "evidence_sha256": {
+    "train.py": "dfc17c832543f8fde11fb27cf335d4f7f054e15962c48d8a742b17553e467d4f",
+    "test_adapter.py": "826d5e6c06eff2dcc769a0758f5feabd368917185b98a394632a65ccdc1dfe51",
+    "train.log": "31a36355024e0c6a57c4c9acecdf2e8f543839d1941ebf9e407cb1597f56a314",
+    "inference-test.log": "0f7025606ffe90bdecb0c7a5d13fbdb8411480a1d4517c7e6b10eb79da536e5e",
+    "output/lora-adapter/adapter_config.json": "656cb53492113a910e33f8c250c61cbdbe6046a7cea198fd3660ffbba6fe695f",
+    "output/checkpoint-810/trainer_state.json": "dab2c55efbface9f30065a73636146e637c9db621f9c56726d39cc447f4af11b",
+    "output/charts/training_metrics.csv": "c70433354a768ee77e8c562e6ce93f8823878341df91f9168aec3ad01645b929"
+  },
+  "chart_sha256": "bc3ffcdb02d98b29da72d2406de431ef4b829064523c80980b838aa1f89c83e4"
+}
