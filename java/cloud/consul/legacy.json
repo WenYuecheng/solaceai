@@ -1,0 +1,13 @@
+{
+  "service": {
+    "name": "solace-legacy",
+    "id": "solace-legacy-local",
+    "address": "solace-legacy",
+    "port": 8080,
+    "check": {
+      "http": "http://solace-legacy:8080/actuator/health",
+      "interval": "5s",
+      "timeout": "3s"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Non-secret defaults. Change via a reviewed Git commit.
+solace:
+  gateway:
+    config-revision: v1

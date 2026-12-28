@@ -1,0 +1,96 @@
+name: solace-p1
+x-app: &app
+  build:
+    context: ..
+    dockerfile: cloud/Dockerfile
+  restart: "no"
+services:
+  consul:
+    image: hashicorp/consul:1.21
+    command: ["agent", "-dev", "-client=0.0.0.0", "-config-dir=/consul/config"]
+    ports: ["127.0.0.1:18500:8500"]
+    volumes: ["./consul/legacy.json:/consul/config/legacy.json:ro"]
+    healthcheck:
+      test: ["CMD", "consul", "members"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  config:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: cloud/Dockerfile
+      args: {MODULE: solace-config}
+    environment:
+      CONFIG_BIND_ADDRESS: 0.0.0.0
+      CONFIG_GIT_SEED_DIR: /config-repo
+      CONFIG_GIT_BASEDIR: /tmp/solace-config-git
+    volumes: ["./.local/config-repo:/config-repo:ro"]
+    ports: ["127.0.0.1:18888:18888"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:18888/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  solace-legacy:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: cloud/Dockerfile
+      args: {MODULE: solace-legacy}
+    environment:
+      SERVER_PORT: 8080
+      DB_URL: jdbc:h2:mem:solacep1;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+      DB_USERNAME: sa
+      DB_PASSWORD: ""
+      MANAGEMENT_HEALTH_REDIS_ENABLED: "false"
+      MCP_SERVER_ENABLED: "false"
+      MCP_CLIENT_ENABLED: "false"
+      MCP_EMAIL_MODE: log
+      MCP_EMAIL_SERVER_DELIVERY_MODE: log
+      USE_CHROMA: "false"
+      MEMORY_USE_CHROMA: "false"
+    ports: ["127.0.0.1:18081:8080"]
+    depends_on:
+      consul: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+  gateway:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: cloud/Dockerfile
+      args: {MODULE: solace-gateway}
+    environment:
+      SOLACE_GATEWAY_MODE: legacy
+      CONSUL_HOST: consul
+      CONSUL_PORT: 8500
+      SPRING_CLOUD_CONSUL_DISCOVERY_PREFER_IP_ADDRESS: "true"
+      SOLACE_CONFIG_URL: http://config:18888
+      SOLACE_GOVERNANCE_NACOS_SERVER_ADDR: ${SOLACE_GOVERNANCE_NACOS_SERVER_ADDR:-}
+    ports: ["127.0.0.1:18080:18080"]
+    depends_on:
+      consul: {condition: service_healthy}
+      config: {condition: service_healthy}
+      solace-legacy: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:18080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+  nacos:
+    image: nacos/nacos-server:v3.1.1
+    profiles: ["governance"]
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "false"
+      NACOS_AUTH_TOKEN: ${NACOS_AUTH_TOKEN:-}
+      NACOS_AUTH_IDENTITY_KEY: ${NACOS_AUTH_IDENTITY_KEY:-}
+      NACOS_AUTH_IDENTITY_VALUE: ${NACOS_AUTH_IDENTITY_VALUE:-}
+    ports:
+      - "127.0.0.1:18848:8848"
+      - "127.0.0.1:19848:9848"
+      - "127.0.0.1:18088:8080"

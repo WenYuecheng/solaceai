@@ -1,0 +1,50 @@
+server:
+  port: 28101
+spring:
+  application:
+    name: solace-tenant
+  datasource:
+    url: ${SOLACE_TENANT_JDBC_URL:jdbc:h2:file:./data/tenant;MODE=MySQL;DATABASE_TO_LOWER=TRUE}
+    username: ${SOLACE_TENANT_DB_USER:sa}
+    password: ${SOLACE_TENANT_DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:tcc/schema.sql,classpath:db/migration/V1__tenant.sql
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+    consul:
+      host: ${CONSUL_HOST:127.0.0.1}
+      port: ${CONSUL_PORT:8500}
+      config:
+        enabled: false
+      discovery:
+        enabled: true
+        register: true
+        query-passing: true
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: 2000
+            readTimeout: 4000
+      circuitbreaker:
+        enabled: false
+    loadbalancer:
+      retry:
+        enabled: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: "configserver:${SOLACE_CONFIG_URL:http://127.0.0.1:18888}"

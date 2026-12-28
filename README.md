@@ -1,8 +1,14 @@
 # 心栖 · SolaceAI
 
-面向高校场景的中文心理支持系统。学生端提供多轮对话和可追溯的知识引用，管理端提供风险报告、个案跟进和审计。Python（FastAPI、LangGraph）与 Java（Spring Boot、Spring AI、LangGraph4j）两套后端共用 Vue 3 前端。
+面向高校场景的中文心理支持系统。学生端提供多轮对话和可追溯的知识引用，管理端提供风险报告、个案跟进和审计。Python（FastAPI、LangGraph）与 Java（Spring Boot、Spring AI、LangGraph4j）两套后端可复用同一套模型服务。仓库中的 Vue 3 前端适配原有接口。
 
 [系统架构](docs/guide.md) · [部署](deploy/README.md) · [系统评测](docs/evaluation.md) · [分类实验](experiments/solace_v3/REPORT_CLASSIFIER.md) · [回答实验](experiments/solace_v3/REPORT_V3.md)
+
+## Java 多高校微服务版
+
+[Java 21 微服务后端](java/cloud/) 将高校入驻、成员权限、对话、知识检索和风险通知按服务拆分。Java 负责 LangGraph4j 编排、Spring AI MCP 工具授权、回执和风险工单，Python 提供双 LoRA 推理与检索计算。已有 Python 模型服务可直接复用，无需为 Java 再下载一份权重。
+
+[构建及模型配置](java/README.md) · [Python 模型部署](deploy/README.md) · [Java 17 单体](java/src/)
 
 ## Qwen3-1.7B 共享基座与双任务适配
 

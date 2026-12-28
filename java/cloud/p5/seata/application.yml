@@ -1,0 +1,19 @@
+server:
+  port: 7091
+spring:
+  application:
+    name: seata-server
+seata:
+  server:
+    service-port: 8091
+  config:
+    type: file
+  registry:
+    type: nacos
+    nacos:
+      application: seata-server
+      server-addr: nacos:8848
+      group: SEATA_GROUP
+      cluster: default
+  store:
+    mode: file

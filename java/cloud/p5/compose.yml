@@ -1,0 +1,213 @@
+name: ${P5_PROJECT:?run init.sh first}
+x-java: &java
+  build:
+    context: ../..
+    dockerfile: cloud/Dockerfile
+  restart: "no"
+x-env: &env
+  SPRING_PROFILES_ACTIVE: p3,p4
+  SPRING_CLOUD_CONSUL_DISCOVERY_PREFER_IP_ADDRESS: "true"
+  CONSUL_HOST: consul
+  CONSUL_PORT: "8500"
+  SOLACE_CONFIG_URL: http://config:18888
+  SOLACE_P3_ENABLED: "true"
+  SOLACE_P4_ENABLED: "true"
+  SOLACE_INTERNAL_SECRET: ${P5_INTERNAL_SECRET:?}
+  SEATA_NACOS_ADDR: nacos:8848
+  SOLACE_GOVERNANCE_NACOS_SERVER_ADDR: nacos:8848
+  SOLACE_NOTIFY_MODE: log
+  SOLACE_NOTIFY_OWNER: notify
+  SOLACE_RABBIT_HOST: rabbit
+  SOLACE_RABBIT_USER: p5
+  SOLACE_RABBIT_PASSWORD: ${P5_RABBIT_PASSWORD:?}
+  SOLACE_NOTIFY_QUEUE: ${P5_PROJECT}.risks
+  SOLACE_COOKIE_SECURE: "false"
+  SOLACE_IDENTITY_ORIGIN: http://127.0.0.1:35173
+  SOLACE_CARE_ORIGIN: http://127.0.0.1:35173
+  SOLACE_KNOWLEDGE_ORIGIN: http://127.0.0.1:35173
+  SOLACE_NOTIFY_ORIGIN: http://127.0.0.1:35173
+  SOLACE_ALLOWED_ORIGINS: http://127.0.0.1:38080,http://127.0.0.1:35173
+x-health: &health
+  interval: 5s
+  timeout: 4s
+  retries: 50
+  start_period: 25s
+services:
+  consul:
+    image: hashicorp/consul:1.21.5
+    command: ["agent", "-dev", "-client=0.0.0.0"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "consul", "members"]
+  nacos:
+    image: nacos/nacos-server:v3.1.1
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "false"
+      NACOS_AUTH_TOKEN: ${P5_NACOS_TOKEN:?}
+      NACOS_AUTH_IDENTITY_KEY: p5
+      NACOS_AUTH_IDENTITY_VALUE: ${P5_INTERNAL_SECRET:?}
+    healthcheck:
+      <<: *health
+      test:
+        - CMD
+        - /bin/bash
+        - -ec
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/8848;
+          printf 'GET /nacos/v3/admin/core/state HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3;
+          read -r status <&3; [[ "$$status" == *" 200 "* ]]
+  rabbit:
+    image: rabbitmq:4.4.1
+    environment:
+      RABBITMQ_DEFAULT_USER: p5
+      RABBITMQ_DEFAULT_PASS: ${P5_RABBIT_PASSWORD:?}
+      RABBITMQ_DEFAULT_VHOST: /
+    healthcheck:
+      <<: *health
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+  seata:
+    image: apache/seata-server:2.5.0
+    environment:
+      SEATA_PORT: "8091"
+      SEATA_CONFIG_NAME: file:/root/seata-config/registry
+      JAVA_TOOL_OPTIONS: -Dspring.config.additional-location=file:/root/seata-config/application.yml
+      SEATA_NACOS_ADDR: nacos:8848
+    volumes:
+      - ./seata/application.yml:/root/seata-config/application.yml:ro
+      - ../governance/seata-client/registry.conf:/root/seata-config/registry.conf:ro
+      - ../governance/seata-client/file.conf:/root/seata-config/file.conf:ro
+    depends_on:
+      nacos: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "/bin/bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8091"]
+  config:
+    <<: *java
+    build:
+      context: ../..
+      dockerfile: cloud/Dockerfile
+      args: {MODULE: solace-config}
+    environment:
+      CONFIG_BIND_ADDRESS: 0.0.0.0
+      CONFIG_GIT_SEED_DIR: /config-repo
+      CONFIG_GIT_BASEDIR: /tmp/config-clone
+    volumes:
+      - ./.local/config-repo:/config-repo:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18888/actuator/health"]
+  compute:
+    image: python:3.12-alpine
+    command: ["python", "/stub.py"]
+    volumes:
+      - ./stub.py:/stub.py:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/health',timeout=2)"]
+  identity:
+    <<: *java
+    network_mode: service:compute
+    build:
+      context: ../..
+      dockerfile: cloud/Dockerfile
+      args: {MODULE: solace-identity}
+    environment:
+      <<: *env
+      SOLACE_IDENTITY_JDBC_URL: "jdbc:h2:mem:p5_identity;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;INIT=RUNSCRIPT FROM 'classpath:db/migration/V1__identity.sql'\\;RUNSCRIPT FROM '/p5-seed.sql'"
+    volumes: ["./identity-seed.sql:/p5-seed.sql:ro"]
+    depends_on:
+      compute: {condition: service_healthy}
+      consul: {condition: service_healthy}
+      config: {condition: service_healthy}
+      seata: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:28102/actuator/health"]
+  knowledge:
+    <<: *java
+    network_mode: service:compute
+    build:
+      context: ../..
+      dockerfile: cloud/Dockerfile
+      args: {MODULE: solace-knowledge}
+    environment:
+      <<: *env
+      SOLACE_KNOWLEDGE_JDBC_URL: jdbc:h2:mem:p5_knowledge;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+      SOLACE_KNOWLEDGE_IDENTITY_URL: http://127.0.0.1:28102
+      SOLACE_KNOWLEDGE_WORKER_URL: http://127.0.0.1:8091
+      SOLACE_KNOWLEDGE_MILVUS_URL: http://127.0.0.1:19530
+    depends_on:
+      compute: {condition: service_healthy}
+      identity: {condition: service_healthy}
+      consul: {condition: service_healthy}
+      config: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:28103/actuator/health"]
+  tenant:
+    <<: *java
+    build:
+      context: ../..
+      dockerfile: cloud/Dockerfile
+      args: {MODULE: solace-tenant}
+    environment:
+      <<: *env
+      SOLACE_TENANT_JDBC_URL: jdbc:h2:mem:p5_tenant;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    depends_on:
+      identity: {condition: service_healthy}
+      knowledge: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:28101/actuator/health"]
+  care:
+    <<: *java
+    network_mode: service:compute
+    build:
+      context: ../..
+      dockerfile: cloud/Dockerfile
+      args: {MODULE: solace-care}
+    environment:
+      <<: *env
+      SOLACE_CARE_JDBC_URL: jdbc:h2:mem:p5_care;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+      SOLACE_AGENT_LOCAL_URL: http://127.0.0.1:18181
+    depends_on:
+      compute: {condition: service_healthy}
+      identity: {condition: service_healthy}
+      knowledge: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:28104/actuator/health"]
+  notify:
+    <<: *java
+    build:
+      context: ../..
+      dockerfile: cloud/Dockerfile
+      args: {MODULE: solace-notify}
+    environment:
+      <<: *env
+      SOLACE_NOTIFY_JDBC_URL: jdbc:h2:mem:p5_notify;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+      SOLACE_CARE_URL: http://compute:28104
+    depends_on:
+      care: {condition: service_healthy}
+      rabbit: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:31106/actuator/health"]
+  gateway:
+    <<: *java
+    build:
+      context: ../..
+      dockerfile: cloud/Dockerfile
+      args: {MODULE: solace-gateway}
+    environment: *env
+    ports: ["127.0.0.1:38080:18080"]
+    depends_on:
+      notify: {condition: service_healthy}
+      tenant: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18080/actuator/health"]
+networks:
+  default:
+    internal: true

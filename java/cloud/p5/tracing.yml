@@ -1,0 +1,40 @@
+x-trace-env: &trace-env
+  JAVA_TOOL_OPTIONS: -javaagent:/opt/skywalking/skywalking-agent.jar
+  SW_AGENT_COLLECTOR_BACKEND_SERVICES: oap:11800
+  SW_LOGGING_OUTPUT: CONSOLE
+  SW_SQL_TRACE_SQL_PARAMETERS: "false"
+  SW_HTTP_CLIENT_TRACE_PATH_PARAMS: "false"
+  SW_HTTP_SERVER_COLLECT_HTTP_PARAMS: "false"
+  SW_HTTP_SERVER_COLLECT_HTTP_HEADERS: ""
+x-agent: &agent
+  type: bind
+  source: ${P5_SKYWALKING_AGENT_DIR:?provide unpacked SkyWalking 9.5.0 agent directory}
+  target: /opt/skywalking
+  read_only: true
+services:
+  oap:
+    image: apache/skywalking-oap-server:9.5.0
+    profiles: [tracing]
+    environment:
+      SW_STORAGE: h2
+  config:
+    environment: {<<: *trace-env, SW_AGENT_NAME: solace-config}
+    volumes: [*agent]
+  identity:
+    environment: {<<: *trace-env, SW_AGENT_NAME: solace-identity}
+    volumes: [*agent]
+  knowledge:
+    environment: {<<: *trace-env, SW_AGENT_NAME: solace-knowledge}
+    volumes: [*agent]
+  tenant:
+    environment: {<<: *trace-env, SW_AGENT_NAME: solace-tenant}
+    volumes: [*agent]
+  care:
+    environment: {<<: *trace-env, SW_AGENT_NAME: solace-care}
+    volumes: [*agent]
+  notify:
+    environment: {<<: *trace-env, SW_AGENT_NAME: solace-notify}
+    volumes: [*agent]
+  gateway:
+    environment: {<<: *trace-env, SW_AGENT_NAME: solace-gateway}
+    volumes: [*agent]

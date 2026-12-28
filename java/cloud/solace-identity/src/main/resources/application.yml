@@ -1,0 +1,44 @@
+server:
+  port: 28102
+spring:
+  application:
+    name: solace-identity
+  datasource:
+    url: ${SOLACE_IDENTITY_JDBC_URL:jdbc:h2:file:./data/identity;MODE=MySQL;DATABASE_TO_LOWER=TRUE}
+    username: ${SOLACE_IDENTITY_DB_USER:sa}
+    password: ${SOLACE_IDENTITY_DB_PASSWORD:}
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+    consul:
+      host: ${CONSUL_HOST:127.0.0.1}
+      port: ${CONSUL_PORT:8500}
+      config:
+        enabled: false
+      discovery:
+        service-name: solace-identity
+        query-passing: true
+    loadbalancer:
+      retry:
+        enabled: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+solace:
+  internal-secret: ${SOLACE_INTERNAL_SECRET:}
+  p3-enabled: ${SOLACE_P3_ENABLED:false}
+  p4-enabled: ${SOLACE_P4_ENABLED:false}
+  identity:
+    origin: ${SOLACE_IDENTITY_ORIGIN:http://127.0.0.1:5173}
+    cookie-secure: ${SOLACE_COOKIE_SECURE:true}
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: "configserver:${SOLACE_CONFIG_URL:http://127.0.0.1:18888}"

@@ -1,0 +1,47 @@
+server:
+  port: 18080
+spring:
+  application:
+    name: solace-gateway
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+    consul:
+      host: ${CONSUL_HOST:127.0.0.1}
+      port: ${CONSUL_PORT:8500}
+      config:
+        enabled: false
+      discovery:
+        service-name: solace-gateway
+        query-passing: true
+    loadbalancer:
+      retry:
+        enabled: false
+      cache:
+        enabled: false
+    openfeign:
+      client:
+        config:
+          legacyHealth:
+            connectTimeout: 1000
+            readTimeout: 1500
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+solace:
+  p3-enabled: ${SOLACE_P3_ENABLED:false}
+  p4-enabled: ${SOLACE_P4_ENABLED:false}
+  gateway:
+    mode: ${SOLACE_GATEWAY_MODE:multitenant}
+    allowed-origins: ${SOLACE_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: "configserver:${SOLACE_CONFIG_URL:http://127.0.0.1:18888}"

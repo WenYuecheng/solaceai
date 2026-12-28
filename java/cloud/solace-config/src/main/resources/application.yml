@@ -1,0 +1,23 @@
+server:
+  address: ${CONFIG_BIND_ADDRESS:127.0.0.1}
+  port: ${CONFIG_PORT:18888}
+spring:
+  application:
+    name: solace-config
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${CONFIG_GIT_URI}
+          default-label: main
+          clone-on-start: true
+          force-pull: true
+          basedir: ${CONFIG_GIT_BASEDIR:${java.io.tmpdir}/solace-config-git}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

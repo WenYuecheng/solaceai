@@ -1,0 +1,21 @@
+# Synthetic local test only. Never use file storage for a production cluster.
+server:
+  port: 28091
+spring:
+  main:
+    web-application-type: none
+logging:
+  file:
+    path: ${SEATA_TEST_LOG_DIR:/tmp/solace-seata-test-logs}
+seata:
+  config:
+    type: file
+  registry:
+    type: nacos
+    nacos:
+      application: seata-server
+      server-addr: ${SEATA_NACOS_ADDR:127.0.0.1:8848}
+      group: SEATA_GROUP
+      cluster: default
+  store:
+    mode: file

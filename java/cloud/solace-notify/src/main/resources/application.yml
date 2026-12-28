@@ -1,0 +1,55 @@
+server:
+  port: ${PORT:31106}
+spring:
+  application:
+    name: solace-notify
+  cloud:
+    consul:
+      enabled: true
+      host: ${CONSUL_HOST:127.0.0.1}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        enabled: true
+        service-name: solace-notify
+        query-passing: true
+      config:
+        enabled: false
+  task:
+    scheduling:
+      pool:
+        size: 3
+  datasource:
+    url: ${SOLACE_NOTIFY_JDBC_URL:jdbc:h2:file:./data/notify;MODE=MySQL;DATABASE_TO_LOWER=TRUE}
+    username: ${SOLACE_NOTIFY_DB_USER:sa}
+    password: ${SOLACE_NOTIFY_DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+solace:
+  p3-enabled: ${SOLACE_P3_ENABLED:false}
+  p4-enabled: ${SOLACE_P4_ENABLED:false}
+  internal-secret: ${SOLACE_INTERNAL_SECRET:}
+  identity-url: ${SOLACE_IDENTITY_URL:}
+  care-url: ${SOLACE_CARE_URL:http://127.0.0.1:28104}
+  notify:
+    origin: ${SOLACE_NOTIFY_ORIGIN:http://127.0.0.1:5173}
+    mode: ${SOLACE_NOTIFY_MODE:log}
+    sink-url: ${SOLACE_NOTIFY_SINK_URL:}
+    owner: ${SOLACE_NOTIFY_OWNER:disabled}
+    rabbit-host: ${SOLACE_RABBIT_HOST:127.0.0.1}
+    rabbit-port: ${SOLACE_RABBIT_PORT:5672}
+    rabbit-user: ${SOLACE_RABBIT_USER:guest}
+    rabbit-password: ${SOLACE_RABBIT_PASSWORD:guest}
+    queue: ${SOLACE_NOTIFY_QUEUE:solace.p4.risks}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: "configserver:${SOLACE_CONFIG_URL:http://127.0.0.1:18888}"

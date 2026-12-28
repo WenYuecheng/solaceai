@@ -1,0 +1,47 @@
+server:
+  port: 28104
+spring:
+  application:
+    name: solace-care
+  datasource:
+    url: ${SOLACE_CARE_JDBC_URL:jdbc:h2:file:./data/care;MODE=MySQL;DATABASE_TO_LOWER=TRUE}
+    username: ${SOLACE_CARE_DB_USER:sa}
+    password: ${SOLACE_CARE_DB_PASSWORD:}
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+    consul:
+      host: ${CONSUL_HOST:127.0.0.1}
+      port: ${CONSUL_PORT:8500}
+      config:
+        enabled: false
+      discovery:
+        service-name: solace-care
+        query-passing: true
+    loadbalancer:
+      retry:
+        enabled: false
+solace:
+  care:
+    origin: ${SOLACE_CARE_ORIGIN:http://127.0.0.1:5173}
+    cloud-tenants: ${SOLACE_CARE_CLOUD_TENANTS:}
+  p3-enabled: ${SOLACE_P3_ENABLED:false}
+  p4-enabled: ${SOLACE_P4_ENABLED:false}
+  internal:
+    secret: ${SOLACE_INTERNAL_SECRET:}
+  internal-secret: ${SOLACE_INTERNAL_SECRET:}
+  identity-url: ${SOLACE_IDENTITY_URL:}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+---
+spring:
+  config:
+    activate:
+      on-profile: "!test"
+    import: "configserver:${SOLACE_CONFIG_URL:http://127.0.0.1:18888}"
